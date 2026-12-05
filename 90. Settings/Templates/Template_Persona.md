@@ -7,8 +7,8 @@ author:
   - "{Agent}"
 model: "{exact-session-model-id}"
 effort: "{actual-effort-or-default}"
-date created: { date }
-date modified: { date }
+date created: "{ date }"
+date modified: "{ date }"
 tags:
   - persona
   - "{person-slug}"
@@ -39,7 +39,7 @@ verificationStatus: unverified
 
 ## Worldview & Core Positions
 
-- **{입장 제목}** ({YYYY-MM-DD}): {입장 요약} — [[{raw source}]]
+- **{입장 제목}** ({positionDate}): {입장 요약} — [[{raw source}]]
 
 ## Voice & Style
 
@@ -51,14 +51,14 @@ verificationStatus: unverified
 
 ## Quote Bank
 
-> [!quote] {주제} ({YYYY-MM-DD}, [[{raw source}]])
+> [!quote] {주제} ({quoteDate}, [[{raw source}]])
 > {verbatim 인용 — Raw Source `## Original Content` 에서 grep 대조 가능해야 함}
 
 ## Position Timeline
 
 | Date | Position | Source |
 |------|----------|--------|
-| {YYYY-MM-DD} | {입장} | [[{raw source}]] |
+| {timelineDate} | {입장} | [[{raw source}]] |
 
 ## Simulation Boundary
 
@@ -67,4 +67,4 @@ verificationStatus: unverified
 
 ## Accumulation Log
 
-- {YYYY-MM-DD} · [[{raw source}]] → {추가된 것: 인용 N개, 입장 1개, …}
+- {accumulatedDate} · [[{raw source}]] → {추가된 것: 인용 N개, 입장 1개, …}

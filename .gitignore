@@ -15,6 +15,9 @@
 # Claudian (if present) — session metadata
 .claudian/
 
+# Playwright MCP (if present) — browser session output
+.playwright-mcp/
+
 # qmd — local index + auto-generated locks
 .qmd/
 /tmp/qmd-reindex-*.log
@@ -22,6 +25,10 @@
 
 # Graphify — build output
 graphify-out/
+
+# CMDS Zotero (if present) — local attachment paths and full-paper text are private
+/.cmds-zotero/
+/80. References/zotero-index.json
 
 # Personal ingest in-flight files
 # (Inbox contents are intentionally NOT gitignored by default — commit if you want them tracked)
