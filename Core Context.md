@@ -103,11 +103,11 @@ LLM 이 정리 과정에서 따라야 할 사용자의 원칙·manifesto. 본인
 
 | Alias | 경로 | 역할 |
 |-------|------|------|
-| `@MS-CLAUDE` | `{PATH_TO_MOTHERSHIP}/CLAUDE.md` | (설명) |
-| `@MS-AGENTS` | `{PATH_TO_MOTHERSHIP}/AGENTS.md` | (설명) |
+| `@MS-CLAUDE` | `{PATH_TO_YOUR_MOTHERSHIP_VAULT}/CLAUDE.md` | (설명) |
+| `@MS-AGENTS` | `{PATH_TO_YOUR_MOTHERSHIP_VAULT}/AGENTS.md` | (설명) |
 | ... | ... | ... |
 
-최신본 읽기: `Read("{PATH_TO_MOTHERSHIP}/{file}")` 또는 `mcp__qmd__query`.
+최신본 읽기: `Read("{PATH_TO_YOUR_MOTHERSHIP_VAULT}/{file}")` 또는 `mcp__qmd__query`.
 
 **Mothership pattern 참고**: [cmds-system-files](https://github.com/johnfkoo951/cmds-system-files) — multiple audience-specific system files (CLAUDE.md, AGENTS.md, CMDS.md, …) + semver changelog.
 
@@ -124,7 +124,7 @@ LLM 이 정리 과정에서 따라야 할 사용자의 원칙·manifesto. 본인
 ### Query 시
 
 1. 답변이 §2 7 재활용 축 중 어느 축에 연결되는지 명시.
-2. (mothership 있다면) `→ {your-mothership}:` 참조 포함.
+2. (mothership 있다면) `→ {your-mothership-vault-name}:` 참조 포함.
 
 ### Lint 시
 

@@ -7,13 +7,13 @@ description: "Schema and harness document for the CMDS LLM Wiki vault. Defines t
 author:
   - "[[{your-name}]]"
 date created: 2026-04-10T21:30
-date modified: 2026-10-21
+date modified: 2026-12-05
 tags:
   - system
   - schema
   - llm-wiki
 status: active
-version: "1.13.0"
+version: "1.14.0"
 ---
 
 # CLAUDE.md — LLM Wiki Schema
@@ -45,7 +45,7 @@ This file is the **Schema Layer** of the CMDS LLM Wiki. It governs how LLMs (Cla
 
 ### Provenance Rule (author + model + effort)
 - 에이전트가 쓰는 모든 콘텐츠 페이지(raw-source·wiki-page·research-question·query-result·synthesis·moc·inbox·paper-hub·paper-analysis)는 `author` 바로 뒤에 **`model`·`effort` 를 항상 기록** — Claude Code·Codex·Grok 가 누가·어떤 모델·어떤 강도로 썼는지 교차 확인.
-	- `model`: 상세 모델 id (`claude-opus-4-8`, `claude-sonnet-5`, `gpt-5.4-codex`, `grok-4` …). 복수 기여 시 list.
+	- `model`: 상세 모델 id (`claude-opus-5-5`, `claude-fable-5-2`, `gpt-6.1-sol`, `gpt-6-astra`, `gemini-4-hydrogen`, `grok-4.7` 등 — 예시이지 허용 목록이 아님). 복수 기여 시 list.
 	- `effort`: 추론 강도/모드 (`low`/`medium`/`high`/`xhigh`/`max` 또는 타 에이전트 등가). 미상은 `default`.
 	- harness 정의 파일(command/skill)의 자기 frontmatter 엔 넣지 않음 — Description Rule 만 적용.
 
@@ -95,7 +95,7 @@ This file is the **Schema Layer** of the CMDS LLM Wiki. It governs how LLMs (Cla
 
 ### (옵션) Mothership 볼트가 있는 경우
 
-별도의 mothership Obsidian 볼트를 운영하고 있다면 (예: 개인 PKM 볼트), 그 시스템 파일들을 Core Context 의 "동적 참조" 섹션에 등록한다. mothership pattern 예시는 [cmds-system-files](https://github.com/{your-github-handle}/cmds-system-files) 참고.
+별도의 mothership Obsidian 볼트를 운영하고 있다면 (예: 개인 PKM 볼트), 그 시스템 파일들을 Core Context 의 "동적 참조" 섹션에 등록한다. mothership pattern 예시는 [cmds-system-files](https://github.com/johnfkoo951/cmds-system-files) 참고.
 
 mothership 이 없다면 이 LLM Wiki 단독으로 운영한다 — Core Context §5 는 비워두거나 삭제.
 
@@ -189,7 +189,7 @@ Mothership pattern 예시: [cmds-system-files](https://github.com/johnfkoo951/cm
 같은 operation 을 추가할 때는 **반드시** `.claude/commands/{name}.md`, `.codex/commands/{name}.md`, `.agents/skills/{name}/SKILL.md` 를 함께 맞춘다.
 
 > [!warning] Parity Contract (CLAUDE.md ↔ AGENTS.md)
-> 이 두 스키마는 같은 규칙의 미러다. 다음 섹션은 **양쪽이 동일해야** 하며 한쪽만 편집 금지: (1) Cross-Agent Compatibility Matrix, (2) Frontmatter Standards (7 필수 + v2/v3/v4/v5/v6/v6.1/v6.2 키), (3) Verification Properties (v5) 3 기준, (4) Callout Conventions. 편집 시 CLAUDE.md 와 AGENTS.md 를 함께 고치고 `/lint` + parity 체크리스트로 확인. `.codex/`·`.agents/` 는 untracked 라 diff 에 안 보이므로 수동 대조가 필요하다.
+> 이 두 스키마는 같은 규칙의 미러다. 다음 섹션은 **양쪽이 동일해야** 하며 한쪽만 편집 금지: (1) Cross-Agent Compatibility Matrix, (2) Frontmatter Standards (7 필수 + v2/v3/v4/v5/v6/v6.1/v6.2 키), (3) Verification Properties (v5) 3 기준, (4) Callout Conventions, (5) Runtime Tool Compatibility Rules · Runtime Compatibility Matrix · Multi-Agent Orchestration · Log storage. 편집 시 CLAUDE.md 와 AGENTS.md 를 함께 고치고 `/lint` 와 `diff CLAUDE.md AGENTS.md` 로 확인한다. 점폴더 링크(`.claude/commands` 등 5개)는 git 이 추적하는 symlink 이고 실제 파일은 정본 폴더 `90. Settings/94. Agent Settings/` 에 있으므로, 커맨드·스킬·훅의 변경은 정본 경로의 diff 로 본다. 킷에는 자동 parity 검사기가 없어 세 표면의 파일 목록은 손으로 대조한다.
 
 | Operation | Claude command | Codex command | Codex skill | Notes |
 |-----------|----------------|---------------|-------------|-------|
@@ -203,16 +203,65 @@ Mothership pattern 예시: [cmds-system-files](https://github.com/johnfkoo951/cm
 | Refresh Context | `.claude/commands/refresh-context.md` | `.codex/commands/refresh-context.md` | `.agents/skills/refresh-context/SKILL.md` | Core Context from mothership system files |
 | Verify | `.claude/commands/verify.md` | `.codex/commands/verify.md` | `.agents/skills/verify/SKILL.md` | single-page verification |
 | Audit | `.claude/commands/audit.md` | `.codex/commands/audit.md` | `.agents/skills/audit/SKILL.md` | vault/MOC audit + `/verify` queue |
+| Onboard | `.claude/commands/onboard.md` | `.codex/commands/onboard.md` | `.agents/skills/onboard/SKILL.md` | first-run setup interview (placeholders + Core Context) |
 
-> `/onboard` (`.claude/commands/onboard.md`) 는 Claude 전용 first-run 셋업 인터뷰로, mirror 가 없다.
+> 작업은 11개이고 세 표면에 같은 이름으로 있다 (`.claude/commands` 11 · `.codex/commands` 11 · `.agents/skills` 11). `onboard` 는 킷을 받은 직후 한 번 하는 셋업 인터뷰다 (placeholder 치환 + [[Core Context]] 작성). v1.14.0 부터 Codex adapter 와 스킬에도 있다. 손으로 하려면 `90. Settings/Sharing/Setup Guide.md` 의 치환 명령을 따른다.
 
-### Codex Compatibility Notes
+### Runtime Tool Compatibility Rules
 
-- Codex 작업에서는 `AGENTS.md` 가 primary schema 이고, `.codex/commands/` + `.agents/skills/` 가 operation harness 다.
-- File edits use patch-style changes; Raw Sources remain immutable except ingest/update policy.
-- qmd search (`qmd query`, `qmd vsearch`) is the preferred local retrieval fallback when MCP tools are unavailable.
-- Browser/Computer Use capture may be used for visible tab groups, but public share links, uploads, sends, and account-setting changes need action-time user confirmation.
-- Hooks: `.claude/hooks/*.sh` are wired via `.claude/settings.json` (uses `$CLAUDE_PROJECT_DIR`); `.codex/hooks/*.sh` are wired via `.codex/hooks.json` (set the `{PATH_TO_YOUR_LLM_WIKI}` placeholder to your absolute vault path). Both enforce `## Original Content` on Raw Sources and keep qmd fresh after writes.
+작업 규칙은 하나이고 도구 이름만 하네스마다 다르다. 표에 없는 하네스(Antigravity, Gemini CLI, Cursor 등)는 같은 규칙을 자기 도구 이름으로 옮겨 쓴다.
+
+| Task type | Shared rule | Runtime translation |
+|-----------|-------------|---------------------|
+| File search | Scope with `rg`/`rg --files` before broad scans | Claude Code: file tools or shell. Codex: shell tools |
+| File edit | Preserve user changes; Raw Sources are immutable outside ingest/update policy | Claude Code: Edit/Write. Codex: `apply_patch` |
+| Wiki search | Wiki → Raw Sources → mothership (옵션); qmd semantic search when useful | qmd MCP, or `qmd query`/`qmd vsearch` in a shell |
+| Mothership search (옵션) | Only when a mothership vault exists; record useful links in `mainVaultRelated` | qmd collections, or `rg` scoped to `{PATH_TO_YOUR_MOTHERSHIP_VAULT}` |
+| Browser capture | Use an available visible-session tool, otherwise export/paste fallback | Sends, uploads, public shares, and account changes need action-time confirmation |
+| Hook validation | Raw Sources require `## Original Content`; `status: stub` is exempt from the body-length check only | `post-write.sh` runs `validate-raw-source.sh` before reindex (Claude Code, Codex). Without hooks, check by hand |
+| Reindex | Inbox is excluded until ingest. Automatic reindex is best-effort; bulk or multi-agent writes end with one `/reindex` + `qmd status` | `post-write.sh` queues `qmd-reindex.sh` once per tool call. Without hooks, run `qmd update` by hand |
+| Verification | Conflicts become `disputed`; evidence is preserved | `/verify` and `/audit` share the same human gates |
+
+### Runtime Compatibility Matrix
+
+| Capability | Claude Code | Codex | Antigravity | Gemini CLI |
+|------------|-------------|-------|-------------|------------|
+| Project schema | `CLAUDE.md` 자동 로드. `CLAUDE.md` 가 있으면 `AGENTS.md` 는 읽지 않는다 | `AGENTS.md` 자동 로드. 기본은 앞 32 KiB 까지. 프로젝트를 신뢰하면 `.codex/config.toml` 의 `project_doc_max_bytes = 131072` 가 적용돼 끝까지 읽는다 | 루트 `AGENTS.md` 자동 로드. 파일당 24,000바이트까지 | 기본은 `GEMINI.md` 만 읽는다. 이 킷은 `.gemini/settings.json` 의 `context.fileName` 에 `AGENTS.md` 를 넣어 두어 `AGENTS.md` 를 읽는다 |
+| Operation discovery | `.claude/commands/{op}.md` → `/op`. `.agents/skills` 는 읽지 않는다 | `.agents/skills/{op}/SKILL.md` 자동 발견 (신뢰 전에도). `$op` 또는 자연어로 부른다. 사용자 정의 `/op` 는 없다. `.codex/commands/{op}.md` 는 Codex 가 직접 읽는 경로가 아니라 스킬이 가리키는 adapter 다 | `.agents/skills/{op}/SKILL.md` 자동 발견. `/op` 로도 부를 수 있다 | `.agents/skills/{op}/SKILL.md` 자동 발견 (폴더를 신뢰한 뒤) |
+| PostToolUse hook | `.claude/settings.json` 이 `.claude/hooks/post-write.sh` 를 부른다 | `.codex/hooks.json` 이 `.codex/hooks/post-write.sh` 를 부른다. 프로젝트를 신뢰하고 `/hooks` 에서 훅을 검토한 뒤에만 동작한다 | 이 킷은 훅을 배선하지 않았다 | 이 킷은 훅을 배선하지 않았다 |
+| Raw Source validation | Edit/Write 의 `file_path` 를 자동 검증 | `apply_patch` 패치 본문에서 경로를 뽑아 자동 검증 | 쓰기 뒤 직접 확인 | 쓰기 뒤 직접 확인 |
+| qmd reindex | 검증을 통과하면 재색인을 한 번만 큐에 넣는다 | 동일 | 쓰기 뒤 `qmd update` 를 손으로 | 쓰기 뒤 `qmd update` 를 손으로 |
+
+Cursor, Windsurf, OpenCode, GitHub Copilot, Amp, goose, Kiro 도 루트 `AGENTS.md` 와 `.agents/skills` 를 읽는다. 이 킷이 훅을 배선한 하네스는 Claude Code 와 Codex 뿐이므로, 그 밖의 하네스에서는 Antigravity 열처럼 쓰기 뒤 확인과 `qmd update` 를 손으로 한다. Antigravity 에서는 Claude 식 `@path` import 가 동작하지 않으니 필요한 파일은 직접 읽는다.
+
+> [!warning] Wikilink 해석 규칙
+> command/skill 문서의 `[[Core Context]]`, `[[CLAUDE.md]]`, `[[AGENTS.md]]` 는 Obsidian 편의 표기다. 셸 기반 runtime 은 이를 경로로 읽는다: `Core Context.md`, `CLAUDE.md`, `AGENTS.md`. Wiki page 는 `20. Wiki/**` 아래에서 `rg` 또는 qmd 로 찾는다.
+
+> [!warning] 훅 동작 조건과 fallback
+> 훅은 조정자 `post-write.sh` 하나다. 건드린 경로마다 Raw Source 를 검증하고(`validate-raw-source.sh`, 실패하면 exit 2), 통과하면 Inbox 가 아닌 볼트 안 `.md` 가 있을 때 qmd 재색인을 한 번만 큐에 넣는다(`qmd-reindex.sh`). `90. Settings/Scripts/check-harness-parity.sh` 를 따로 둔 볼트에서만 그 사이에 parity 검사가 돈다(킷에는 이 스크립트가 없다). Claude Code 의 `tool_input.file_path` 와 Codex `apply_patch` 의 패치 본문(`tool_input.command`)을 모두 처리한다. 볼트 루트는 스크립트 위치에서 `.obsidian` 폴더를 찾아 정하므로 경로를 손으로 채울 필요가 없다. JSON 파서(`jq`, 실제로 실행되는 `python3`/`python`, JSON::PP 가 있는 `perl` 순으로 찾는다)가 하나도 없으면 훅 전체가, `qmd` 가 PATH 에 없으면 재색인이 조용히 건너뛰어진다. Windows 에서는 훅 실행에 bash(Git Bash 또는 WSL)가 필요하다.
+> Codex 는 프로젝트를 신뢰한 뒤에만 `.codex/hooks.json` 과 `.codex/config.toml` 을 적용하고(Codex CLI 0.172 에서 확인), 훅은 `/hooks` 에서 검토·신뢰해야 돈다. 훅 내용이 바뀌면 `/hooks` 에서 다시 신뢰한다.
+> 훅은 편의 장치다. 훅이 없어도 작업은 성립한다: Raw Source 에 `## Original Content` 가 있는지 직접 확인하고, 쓰기 뒤 `qmd update` 를 손으로 돌린다. 대량 쓰기나 multi-agent 세션 끝에는 `/reindex` 와 `qmd status` 를 한 번 실행한다.
+
+### Multi-Agent Orchestration
+
+Claude Code 의 subagent·agent team, Codex 의 built-in collaboration 같은 multi-agent orchestrator 를 쓸 때의 규약이다. 대형 `/audit` 처럼 fan-out 이 자연스러운 operation 에만 적용하고, 단일 operation 은 orchestrator 가 로컬로 수행한다.
+
+- **Single-writer 규약**: `index.md`, `log.md`, 그리고 모든 Raw Source/Wiki 파일 쓰기는 **orchestrator 만** 수행하거나, worker 별 write set 이 **완전히 disjoint** 해야 한다. 두 worker 가 같은 파일(특히 `index.md`·`log.md`)을 동시에 쓰면 손상된다. worker 는 결과를 반환하고 orchestrator 가 직렬로 반영한다.
+- **Generator ≠ Verifier**: 페이지를 컴파일한 worker(또는 pass)는 그 페이지를 `/verify` 하지 않는다. 검증은 별도 worker 에게 맡긴다. 같은 모델이 컴파일과 검증을 함께 하면 "verifier rubber-stamp" 실패 모드다.
+- **Gate 는 orchestrator/사람만**: `explored`/`verified` flip, 페이지 삭제, confidence 상향은 worker 가 자동으로 하지 않는다. orchestrator 가 사용자 확인 후 처리한다.
+- **Web = suspicion-only**: worker 가 웹에서 가져온 것은 immutable Raw Source(`## Original Content`) 로 먼저 보존한 뒤에만 claim 근거가 된다. 검증된 claim 을 worker 가 덮어쓰지 않는다.
+- **Caps + read-only 우선**: 한 번에 다루는 source/page 수에 상한을 두고, 탐색·검증 같은 read-only 작업을 우선 fan-out 한다.
+- **Worker 도 같은 계약**: 각 worker 는 자기 하네스의 schema 와 같은 command·skill 을 따른다. 훅이 걸린 쓰기는 자동 검증되지만, 최종 상태(Raw Source 검증 결과와 `qmd status`)는 orchestrator 가 마지막에 1회 확인한다.
+- **Fork 격리(선택)**: worker 가 파일을 동시에 써야 하면 git worktree/브랜치로 격리하고 orchestrator 가 병합한다. 기본 패턴(orchestrator 직렬 쓰기)에서는 불필요하다.
+
+### Log storage and recent activity (v1.14.0)
+
+- 새 작업 기록은 `log.md` 의 **파일 끝에만 추가**한다. 기존 entry 의 본문·순서·날짜를 재정렬하거나 소급 수정하지 않는다.
+- 표준 heading 은 `## [YYYY-MM-DD] operation | title` 이다. 바로 아래에 `- entryId: <고유한 ASCII 작업 ID>`, `- recordedAt: <ISO 8601 시각과 timezone offset>` 두 줄을 연속으로 적고 그 뒤에 내용을 쓴다. 예: `- recordedAt: 2026-12-04T21:30:00+09:00`. heading 의 날짜는 `recordedAt` 의 지역 날짜와 같아야 한다. 두 줄이 없는 과거 항목은 그대로 두고 값을 추측해 채우지 않는다.
+- 최근 기록은 `python3 "90. Settings/Scripts/recent-log.py" --limit 5 --format markdown` 으로 읽는다. `log.md` 전체를 컨텍스트에 올리지 않는다. 이 도구는 읽기 전용이며 log·index·qmd 를 쓰지 않는다.
+- 도구는 날짜 내림차순으로 요청 수만큼 고르되 **경계 날짜의 항목은 전부 포함**하므로 5개를 넘을 수 있다. 같은 날 안의 순서는 그날 모든 항목에 유효한 `recordedAt` 이 있을 때만 시각순이다. 하나라도 없으면 당일 순서는 미상으로 보고한다.
+- exit 1 은 `log.md` 에 교정할 기록(잘못된 heading·날짜·시각, 중복 `entryId`)이 있다는 뜻이고, exit 2 는 읽기 또는 인자 실패다. 이때 부분 결과를 완전한 최근 목록으로 보고하지 않는다.
+- `python3` 나 스크립트가 없으면 `grep -n '^## \[' log.md | tail -5` 로 대체하고, 파일 위치 기준의 목록임을 밝힌다.
 
 ### 0. Capture Tabs / AI Research Capture (선행 조사 보존)
 
@@ -334,16 +383,17 @@ Mothership pattern 예시: [cmds-system-files](https://github.com/johnfkoo951/cm
 | `.agents/skills` | `90. Settings/94. Agent Settings/agents/skills` |
 
 - **경로 표기**: 이 문서의 Operations 표와 커맨드·스킬 본문은 계속 `.claude/commands/{op}.md` · `.codex/commands/{op}.md` · `.agents/skills/{op}/SKILL.md` 로 적는다. symlink 를 거쳐 정본으로 해석되므로 어느 경로로 열어도 같은 파일이다.
-- **머신 전용 실제 파일** (symlink 아님, 동기화하지 않음): `.claude/settings.json`, `.claude/settings.local.json` (gitignore), `.codex/hooks.json`, (쓴다면) `.codex/config.toml`.
-- **링크 복구**: `bash "90. Settings/Scripts/setup-agent-links.sh"` (Windows: `90. Settings/Scripts/setup-agent-links.ps1`). 링크 확인만 하려면 `--check`. 이전 레이아웃(점폴더 안 실제 폴더)도 이 스크립트가 정본 폴더로 옮겨 준다.
+- **기기 로컬 실제 파일** (symlink 아님, Obsidian Sync 로 넘어가지 않음): `.claude/settings.json`, `.claude/settings.local.json` (gitignore), `.codex/hooks.json`, `.codex/config.toml`, `.codex/README.md`, `.gemini/settings.json`.
+- **기기 로컬 파일의 원본** `90. Settings/94. Agent Settings/local-files/`: `claude-settings.json` → `.claude/settings.json`, `codex-hooks.json` → `.codex/hooks.json`, `codex-config.toml` → `.codex/config.toml`, `gemini-settings.json` → `.gemini/settings.json`. 내용은 점폴더 파일과 같다. setup 스크립트는 점폴더에 해당 파일이 **없을 때만** 복사하고 이미 있는 파일은 덮어쓰지 않는다.
+- **링크 복구와 점검**: `bash "90. Settings/Scripts/setup-agent-links.sh"` (Windows: `90. Settings/Scripts/setup-agent-links.ps1`). 링크 5개를 만들고 없는 기기 로컬 파일 4개를 복사한다. 바꾸지 않고 상태만 보려면 `--check` (ps1 은 `-Check`)이고, 문제가 있으면 exit 1 로 끝난다. 이전 레이아웃(점폴더 안 실제 폴더)도 이 스크립트가 정본 폴더로 옮겨 준다.
 
 ### 왜 이렇게 하나 — 점폴더 동기화 정책
 Obsidian Sync 는 `.obsidian` 을 뺀 점폴더를 동기화하지 않는다. 점폴더를 다른 도구로 실시간 동기화하면 `.git` 손상, `settings.local.json`·세션 기록 속 비밀값 유출, 머신 전용 훅 경로가 다른 머신에서 실행되는 문제, symlink 가 실제 폴더로 복제되어 두 사본이 갈라지는 문제, 캐시 폴더의 잦은 변경과 JSON 병합 충돌이 생긴다. 그래서:
 1. 공유할 에이전트 설정은 일반 폴더(정본)에 두고 Obsidian Sync·git 으로 옮긴다.
 2. 각 머신에서 점폴더 symlink 를 한 번만 만든다 (setup 스크립트).
-3. 머신 전용 설정은 동기화하지 않는다.
+3. 머신 전용 설정은 동기화하지 않는다. 원본만 `local-files/` 에 두고 각 머신에서 setup 스크립트가 없는 파일을 복사한다.
 4. `.git` 은 git 으로만 옮긴다.
-5. osync·rsync 를 쓸 때는 `.git .claude .codex .agents .smart-env .trash node_modules` 를 제외한다.
+5. rsync 같은 파일 동기화 도구를 쓸 때는 `.git .claude .codex .agents .gemini .smart-env .trash node_modules` 를 제외한다.
 
 ### 주의
 - Obsidian Sync 는 실행 권한을 떨어뜨린다 — 다른 머신에서는 setup 스크립트를 한 번 돌리면 훅 `chmod +x` 까지 처리된다.
@@ -357,11 +407,21 @@ Obsidian Sync 는 `.obsidian` 을 뺀 점폴더를 동기화하지 않는다. �
 ```
 CMDS_LLM_Wiki/
 ├── .obsidian/              # Obsidian 설정
-├── .claude/                # commands/ · hooks/ → symlink (정본: 90. Settings/94. Agent Settings/claude/) + settings.json (머신 전용)
-├── .codex/                 # commands/ · hooks/ → symlink (정본: …/codex/) + hooks.json (머신 전용)
-├── .agents/skills/         # → symlink (정본: …/agents/skills/) — {operation}/SKILL.md
+├── .claude/                # Claude Code
+│   ├── commands/           # → symlink: 90. Settings/94. Agent Settings/claude/commands (11)
+│   ├── hooks/              # → symlink: 90. Settings/94. Agent Settings/claude/hooks (3)
+│   └── settings.json       # PostToolUse 훅 등록 (기기 로컬)
+├── .codex/                 # Codex
+│   ├── commands/           # → symlink: 90. Settings/94. Agent Settings/codex/commands (11)
+│   ├── hooks/              # → symlink: 90. Settings/94. Agent Settings/codex/hooks (3)
+│   ├── hooks.json          # PostToolUse 훅 등록 (기기 로컬, 프로젝트 신뢰 뒤 적용)
+│   ├── config.toml         # project_doc_max_bytes (기기 로컬, 프로젝트 신뢰 뒤 적용)
+│   └── README.md           # Codex 런타임 안내
+├── .agents/skills/         # → symlink: 90. Settings/94. Agent Settings/agents/skills — {operation}/SKILL.md (11)
+├── .gemini/settings.json   # Gemini CLI 가 AGENTS.md 를 읽게 하는 context.fileName (기기 로컬)
 ├── CLAUDE.md               # Schema — Claude Code (이 파일)
 ├── AGENTS.md               # Schema — Codex / 타 에이전트 (mirror)
+├── Core Context.md         # 사용자 목적·철학 — 모든 operation 전에 읽는다
 ├── index.md                # 마스터 인덱스
 ├── log.md                  # 변경 이력
 ├── 00. Inbox/              # 새 자료 임시 저장 (Web Clipper 대상)
@@ -386,16 +446,27 @@ CMDS_LLM_Wiki/
 │   └── 26. Personas/       # Persona 카드 (Persona-{Entity}.md, v6.3)
 ├── 30. Queries/            # 합성된 질의 결과 (+ synthesis)
 ├── 40. Paper Analyses/     # 논문별 12단 분석 (folder = {citekey}/) — 허브 S00 + 원자 S02~S12 (v6.2)
-├── 70. Outputs/            # (옵션) 외부 도구 산출물 (Layer 4: tool outputs)
+├── 70. Outputs/            # (옵션) 외부 도구 산출물 보관소 — 구조 레이어가 아니다
 │   ├── graphify/           # /graphify 결과 — YYYY-MM-DD-{topic}/ 단위
 │   ├── …/                  # 향후 다른 도구도 같은 패턴
 │   └── .tool-state/        # cross-run 캐시·manifest (gitignore 가능)
 ├── 80. References/         # 첨부 파일
 │   └── Attachments/
 └── 90. Settings/           # 템플릿, 설정, 스크립트
-    ├── 94. Agent Settings/ # 에이전트 설정 정본 (claude/ · codex/ · agents/) — 점폴더가 symlink 로 가리킴
-    ├── Templates/          # 노트 템플릿 11종 + 12-Step Analysis Schemes
-    └── Scripts/            # p7_verify.py (Paper Mode P-7 게이트) · setup-agent-links.sh/.ps1 (점폴더 링크 복구)
+    ├── 94. Agent Settings/ # 에이전트 설정 정본 — 점폴더가 symlink 로 가리킴
+    │   ├── claude/         # commands/ (11) · hooks/ (3)
+    │   ├── codex/          # commands/ (11) · hooks/ (3, claude/hooks 와 같은 내용)
+    │   ├── agents/skills/  # {operation}/SKILL.md (11)
+    │   └── local-files/    # 기기 로컬 파일 4개의 원본 + README.md
+    ├── Templates/          # 노트 템플릿 12종 + 12-Step Analysis Schemes
+    ├── Skills/             # paper-ingest.md (Paper Ingest Mode 리소스)
+    ├── Sharing/            # Setup Guide · Paper Ingest Guide · Web Clipper 템플릿
+    └── Scripts/
+        ├── setup-agent-links.sh / .ps1    # 점폴더 링크 5개와 기기 로컬 파일 4개 복구 (--check / -Check)
+        ├── p7_verify.py                   # Paper Mode P-7 게이트
+        ├── recent-log.py                  # log.md 최근 기록 읽기 (읽기 전용)
+        ├── render-persona.rb              # Persona 템플릿 렌더 (stdout)
+        └── validate-cross-vault-links.rb  # mainVaultRelated 링크 검사 (읽기 전용, mothership 운영 시)
 ```
 
 ### `70. Outputs/` 규칙 (Tool Output Convention, 옵션)
@@ -437,13 +508,13 @@ CMDS_LLM_Wiki/
 에이전트가 생성·갱신하는 모든 콘텐츠 페이지(raw-source·wiki-page·research-question·query-result·synthesis·moc·inbox·paper-hub·paper-analysis) frontmatter 는 `author` 바로 뒤에 아래 2 키를 **항상** 포함한다. 목적: Claude Code·Codex·Grok 어떤 에이전트가 읽어도 "누가(role) · 어떤 모델(id) · 어떤 강도(effort)로 썼는가" 를 즉시 확인 — cross-agent provenance.
 
 - `author`: **(기존 필수)** 역할/작성자 — `Claude` / `Codex` / `Grok` / `"[[{your-name}]]"` (사람).
-- `model`: **(v6 신설)** 상세 모델 id. 예: `claude-opus-4-8`, `claude-sonnet-5`, `gpt-5.4-codex` (Codex), `grok-4` (Grok). 여러 모델 기여 시 list.
+- `model`: **(v6 신설)** 상세 모델 id. 예 (예시이지 허용 목록이 아님): `claude-opus-5-5`, `claude-fable-5-2`, `gpt-6.1-sol`, `gpt-6-astra`, `gemini-4-hydrogen`, `grok-4.7`. 여러 모델 기여 시 list.
 - `effort`: **(v6 신설)** 작성 시점의 추론 강도·모드. `low` / `medium` / `high` / `xhigh` / `max` 또는 타 에이전트 등가. 미상은 `default`.
 
 ```yaml
 author:
   - Claude
-model: claude-opus-4-8
+model: claude-opus-5-5
 effort: high
 ```
 
@@ -526,6 +597,7 @@ harness 정의 파일(`.claude/commands/*`, `.codex/commands/*`, `.agents/skills
 - `source` / `confidence` / `explored` / v5 키는 wiki-page 와 동일하게 적용. `claimType` 은 통상 `interpretive`.
 - **필수 body 섹션**: Identity Anchor · Worldview & Core Positions · Voice & Style · Heuristics · **Quote Bank** (verbatim, Raw Source `## Original Content` 에서 grep 대조 가능) · Position Timeline · **Simulation Boundary** callout · **Accumulation Log**.
 - **운영 게이트**: ① 새 페르소나 신설은 도메인 확장과 같은 급 — **사용자가 인물을 지목했을 때만** 생성. ② 기존 페르소나로의 누적은 `/ingest` Step 3.5 에서 자동. ③ 증거 범위 밖 발화 시뮬레이션 금지 — 실존 인물 견해 날조는 인용 날조와 같은 급의 실패. ④ index 는 `MOC-Personas` 가 담당. 템플릿: `90. Settings/Templates/Template_Persona.md`.
+- **Template renderer**: 템플릿의 `{field}` 는 `ruby "90. Settings/Scripts/render-persona.rb"` 로 치환한다. `--list-fields` 로 필드 이름을 보고, 값을 모두 채운 JSON 을 `--bindings <path>` 로 넘기면 초안이 stdout 으로 나온다. renderer 는 파일을 저장하거나 옮기지 않으므로, 검토한 뒤 `20. Wiki/26. Personas/` 에 저장한다.
 
 **Paper Hub** (`type: paper-hub`, v6.2 신설 — 논문 12단 분석 앵커):
 - `paperType`: **(필수)** quantitative / qualitative / theory-concept / mixed-methods / scale-development / meta-analysis
