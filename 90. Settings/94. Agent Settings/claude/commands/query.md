@@ -1,7 +1,7 @@
 ---
 description: Search Wiki pages, synthesize a cited answer, optionally save to 30. Queries/, and feed gaps/contradictions back into the Wiki.
 allowed-tools: Read, Write, Edit, Glob, Grep, mcp__qmd__query
-# Antigravity equivalents: view_file, write_to_file, replace_file_content, list_dir, grep_search, run_command
+# Other harnesses: translate tool names with AGENTS.md § Runtime Tool Compatibility Rules.
 ---
 
 # /query — LLM Wiki Query

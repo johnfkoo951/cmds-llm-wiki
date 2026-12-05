@@ -11,6 +11,8 @@ Use this skill when the user asks to verify a Wiki page, run `/verify`, resolve 
 
 Read `.codex/commands/verify.md` and follow it as the runtime entrypoint. Always read [[Core Context]] first.
 
+Other harnesses that discover this skill (Antigravity, Gemini CLI, Cursor, and others) follow the same adapter and translate its tool names with the Runtime Tool Compatibility Rules in `AGENTS.md`.
+
 ## Non-Negotiables
 
 - Conflicts are flagged as `disputed`, not deleted.

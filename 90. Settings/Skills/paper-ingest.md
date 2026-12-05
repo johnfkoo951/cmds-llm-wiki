@@ -6,7 +6,7 @@ description: "Paper Ingest Mode (Academic Papers) — the full 12-step atomizati
 
 > **로드 규칙 (progressive disclosure)**: 이 리소스는 `/ingest` 가 **논문을 감지했을 때만** 읽는다 — Standard/Book 경로는 이 파일을 로드하지 않는다. 논문이 아니면 `ingest.md` 의 Standard 로직으로 돌아간다.
 
-> **Dual-runtime contract**: 먼저 `.claude/commands/ingest.md` shared behavioral contract 와 `.codex/commands/ingest.md` Codex adapter 를 모두 읽는다. Claude Code 는 `CLAUDE.md`, Codex/Fugu 는 `AGENTS.md` 를 적용하되 질문 예산, write gates, P-7 verification semantics 는 동일하다.
+> **Dual-runtime contract**: 먼저 `.claude/commands/ingest.md` shared behavioral contract 와 `.codex/commands/ingest.md` Codex adapter 를 모두 읽는다. Claude Code 는 `CLAUDE.md`, Codex 와 그 밖의 하네스는 `AGENTS.md` 를 적용하되 질문 예산, write gates, P-7 verification semantics 는 동일하다.
 
 `/ingest` Standard 는 소스를 10~15 주제 위키로 쪼갠다. **Paper Mode 는 논문-스코프 12단 분석**을 컴파일한다 — 1 Raw Source + 1 Paper Hub + N 지식 원자 (`40. Paper Analyses/{citekey}/`) + 소수 Wiki 승격. 12단 노트가 집필 시 인용·팩트체크·paraphrase 대조의 대상이다.
 
@@ -62,7 +62,7 @@ Abstract 로 논문의 주제를 파악하고 **Core Context §2 재활용 축 �
 	  {type:"vec",  query:"<논문 핵심 질문, 평문, 하이픈 없이>"},
 	  {type:"hyde", query:"<2문장 모의 초록, 하이픈 없이>"}])
 	```
-	- Codex/Fugu shell fallback:
+	- Codex shell fallback:
 	```bash
 	qmd query "<논문 핵심 질문, 평문, 하이픈 없이>" -c wiki -n 8
 	qmd vsearch "<키워드와 2문장 모의 초록, 하이픈 없이>" -c wiki -n 8

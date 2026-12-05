@@ -1,7 +1,7 @@
 ---
 description: Audit the whole Wiki vault against 3 knowledge-integrity criteria — eligibility coverage, MOC-cluster consistency, confidence calibration. Produces a vault health report and queues high-priority pages for /verify.
 allowed-tools: Read, Write, Glob, Grep, Bash, mcp__qmd__query
-# Antigravity equivalents: view_file, write_to_file, list_dir, grep_search, run_command
+# Other harnesses: translate tool names with AGENTS.md § Runtime Tool Compatibility Rules.
 ---
 
 # /audit — Whole-Vault Knowledge Integrity Audit

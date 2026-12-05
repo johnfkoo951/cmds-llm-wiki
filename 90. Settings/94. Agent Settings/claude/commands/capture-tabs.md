@@ -1,7 +1,7 @@
 ---
 description: Capture a Chrome research tab group or AI-chat research session into LLM Wiki Inbox markdown, then optionally route it through /inbox or /ingest.
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash
-# Antigravity equivalents: view_file, write_to_file, replace_file_content, list_dir, grep_search, run_command
+# Other harnesses: translate tool names with AGENTS.md § Runtime Tool Compatibility Rules.
 ---
 
 # /capture-tabs — Claude AI Research Capture

@@ -1,7 +1,7 @@
 ---
 description: Verify a single Wiki page against 3 knowledge-integrity criteria — eligibility, consistency, confirmability. Writes verificationStatus back to the page; flags conflicts as disputed rather than deleting them.
 allowed-tools: Read, Edit, Write, Glob, Grep, Bash, mcp__qmd__query
-# Antigravity equivalents: view_file, replace_file_content, write_to_file, list_dir, grep_search, run_command
+# Other harnesses: translate tool names with AGENTS.md § Runtime Tool Compatibility Rules.
 ---
 
 # /verify — Wiki Page Verification

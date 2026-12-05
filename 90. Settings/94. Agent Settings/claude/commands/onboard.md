@@ -1,7 +1,7 @@
 ---
 description: Interview-based first-run setup for this LLM Wiki kit. Asks the essential questions (vault location/name, Mode A/B, mothership path, Core Context identity + reuse axes), then fills every placeholder and writes Core Context so the wiki knows you from day one. Activate when the user says "온보딩해줘", "처음 시작할게", "처음 시작", "온보딩", "setup", "set up my wiki", "getting started", "fill my wiki", or opens a freshly-cloned kit and asks "어떻게 시작하지" / "where do I start". The interactive equivalent of `90. Settings/Sharing/Setup Guide.md`.
 allowed-tools: Read, Edit, Glob, Grep, Bash
-# Antigravity equivalents: view_file, replace_file_content, list_dir, grep_search, run_command. AskUserQuestion → ask plain-text questions if the tool is unavailable.
+# Other harnesses: translate tool names with AGENTS.md § Runtime Tool Compatibility Rules. AskUserQuestion → ask plain-text questions if the tool is unavailable.
 ---
 
 # /onboard — LLM Wiki Setup (Interview)
@@ -17,10 +17,10 @@ Turn a freshly-cloned `cmds-llm-wiki` into *your* wiki in ~10 minutes by intervi
 ## Pre-flight (detect whether onboarding is needed)
 ```bash
 echo "PWD: $(pwd)"
-echo "남은 placeholder 파일 수: $(grep -rl '{your-name}\|{PATH_TO_YOUR_LLM_WIKI}\|{your-mothership-vault-name}' --include='*.md' --include='*.yml' --include='*.json' . 2>/dev/null | grep -v '/.git/' | wc -l | tr -d ' ')"
+echo "남은 placeholder 파일 수: $(grep -rl '{your-name}\|{PATH_TO_YOUR_LLM_WIKI}\|{your-llm-wiki}' --include='*.md' --include='*.yml' --include='*.json' . 2>/dev/null | grep -v '/.git/' | grep -v -E '(^|/)(README(\.ko)?|CHANGELOG|Setup Guide|onboard)\.md$' | wc -l | tr -d ' ')"
 echo "Core Context status: $(grep -m1 '^status:' 'Core Context.md' 2>/dev/null)"
 ```
-- placeholder 파일 0개 + `status: active` → 이미 온보딩됨. 사용자에게 알리고 재실행 여부 확인.
+- placeholder 파일 0개 + `status: active` → 이미 온보딩됨. 사용자에게 알리고 재실행 여부 확인. (placeholder 이름을 설명하는 문서 `README*.md`, `CHANGELOG.md`, `Setup Guide.md`, 이 파일은 세지 않는다. 모선 placeholder 는 Mode A 에서 남으므로 세지 않는다.)
 - 그 외 → 인터뷰 시작.
 
 ## Interview — 필수 5 + 옵션 2 (answer-1-of-many)
@@ -29,6 +29,7 @@ echo "Core Context status: $(grep -m1 '^status:' 'Core Context.md' 2>/dev/null)"
 
 **Q1 — 위치 & 이름**
 - 볼트 절대경로는 `pwd` 로 자동 확보(= `{PATH_TO_YOUR_LLM_WIKI}`).
+- 볼트 폴더명은 `basename "$PWD"` 로 자동 확보(= `{your-llm-wiki}`).
 - 물어볼 것: "이 위키에서 쓸 이름은? (실명·핸들·한국어 다 가능 — wikilink로 들어감)" → `{your-name}` / `{Your Name}`.
 
 **Q2 — 운영 모드** *(AskUserQuestion 권장, 없으면 평문)*
@@ -52,18 +53,21 @@ echo "Core Context status: $(grep -m1 '^status:' 'Core Context.md' 2>/dev/null)"
 
 ## Fill — placeholder 치환 + Core Context 작성
 
-**Step F1 — placeholder 일괄 치환** (값 confirm 후 실행). 날짜는 KST 오늘.
+**Step F1 — placeholder 일괄 치환** (값 confirm 후 실행). 날짜는 KST 오늘. 아래 명령은 macOS 의 `sed -i ''` 형태다 (Linux 는 `sed -i`).
 ```bash
 # Mode A (단독)
 LC_ALL=C find . -type f \( -name "*.md" -o -name "*.yml" -o -name "*.json" -o -name "*.sh" \) \
-  -not -path "./.git/*" -exec sed -i '' \
+  -not -path "./.git/*" -not -name "README*.md" -not -name "CHANGELOG.md" -not -name "Setup Guide.md" -not -name "onboard.md" -exec sed -i '' \
   -e 's|{your-name}|<NAME>|g' -e 's|{Your Name}|<NAME>|g' \
   -e "s|{PATH_TO_YOUR_LLM_WIKI}|$PWD|g" \
-  -e "s|{YYYY-MM-DD}|$(date +%Y-%m-%d)|g" {} +
+  -e "s|{your-llm-wiki}|$(basename "$PWD")|g" {} +
+
+# 날짜는 세 파일에서만 바꾼다 (커맨드·템플릿·스키마에 있는 같은 토큰은 형식 표기라 그대로 둔다)
+LC_ALL=C sed -i '' -e "s|{YYYY-MM-DD}|$(date +%Y-%m-%d)|g" index.md log.md "Core Context.md"
 
 # Mode B — 위에 더해 모선 경로·이름도
 LC_ALL=C find . -type f \( -name "*.md" -o -name "*.yml" -o -name "*.json" -o -name "*.sh" \) \
-  -not -path "./.git/*" -exec sed -i '' \
+  -not -path "./.git/*" -not -name "README*.md" -not -name "CHANGELOG.md" -not -name "Setup Guide.md" -not -name "onboard.md" -exec sed -i '' \
   -e 's|{PATH_TO_YOUR_MOTHERSHIP_VAULT}|<MOTHERSHIP_PATH>|g' \
   -e 's|{PATH_TO_YOUR_MOTHERSHIP}|<MOTHERSHIP_PATH>|g' \
   -e 's|{your-mothership-vault-name}|<MOTHERSHIP_NAME>|g' {} +
@@ -76,9 +80,9 @@ LC_ALL=C find . -type f \( -name "*.md" -o -name "*.yml" -o -name "*.json" -o -n
 
 **Step F3 — 치환 검증**
 ```bash
-grep -rn "{your-name}\|{Your Name}\|{PATH_TO\|{your-mothership" --include="*.md" --include="*.json" --include="*.yml" --include="*.sh" -l 2>/dev/null | grep -v ".git"
+grep -rl "{your-name}\|{Your Name}\|{PATH_TO\|{your-mothership\|{your-llm-wiki}" --include="*.md" --include="*.json" --include="*.yml" --include="*.sh" . 2>/dev/null | grep -v "/.git/" | grep -v -E '(^|/)(README(\.ko)?|CHANGELOG|Setup Guide|onboard)\.md$'
 ```
-- 출력 없으면 통과. Mode A면 `{PATH_TO_YOUR_MOTHERSHIP*}`·`{your-mothership-vault-name}`만 남아도 무해(섹션 미사용).
+- `{PATH_TO_YOUR_ESSAYS}` 를 쓰는 `refresh-context` 문서 2개만 나오면 통과(그 값은 `/refresh-context` 를 쓸 때 채운다). Mode A면 `{PATH_TO_YOUR_MOTHERSHIP*}`·`{your-mothership-vault-name}` 이 든 파일도 남지만 무해(섹션 미사용). placeholder 이름을 설명하는 문서(`README*.md`, `CHANGELOG.md`, `Setup Guide.md`, 이 파일)는 치환과 검증에서 뺀다.
 
 ## Resume logic
 재실행 시 pre-flight grep으로 단계 판정 → 첫 미완료부터. (placeholder 남음 → F1 / Core Context `status: template` → F2.)
