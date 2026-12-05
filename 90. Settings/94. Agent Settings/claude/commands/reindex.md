@@ -1,7 +1,7 @@
 ---
 description: Manually re-run qmd indexing (BM25 + vector embeddings) for wiki + raw_sources + queries collections. Use after direct Obsidian edits, bulk file moves, or embedding model swap.
 allowed-tools: Bash
-# Antigravity equivalents: run_command
+# Other harnesses: translate tool names with AGENTS.md § Runtime Tool Compatibility Rules.
 ---
 
 # /reindex — qmd 인덱스 재구축
@@ -49,6 +49,6 @@ Inbox는 스코프 제외 (아직 ingest 전 staging).
 
 ## Related
 
-- Auto-reindex hook: `.claude/hooks/qmd-reindex.sh` (PostToolUse, debounced 8초)
+- Auto-reindex hook: `.claude/hooks/post-write.sh` → `.claude/hooks/qmd-reindex.sh` (PostToolUse, 검증 먼저, debounced 8초)
 - Config: `~/.config/qmd/index.yml` (template: `90. Settings/qmd-config-template.yml`)
 - Guide: → qmd README — https://github.com/tobi/qmd

@@ -1,0 +1,4 @@
+# AGENTS.md is larger than Codex's default 32 KiB project-instruction limit.
+# This raises the limit so the whole schema reaches the model.
+# Codex applies this file only after you trust the project.
+project_doc_max_bytes = 131072

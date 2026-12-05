@@ -1,6 +1,8 @@
 # LLM Wiki Starter Kit
 
 > Andrej Karpathy의 LLM Wiki 패턴을 Obsidian + Claude Code로 구현하는 스타터 킷.
+>
+> `cmds-llm-wiki` v1.14.0 (2026-12-05) 기준. 이 노트는 CLAUDE.md 템플릿 하나로 새 볼트를 시작하는 간이 경로다. 킷 전체(작업 11개, 훅, Codex·Antigravity·Gemini CLI 등 다른 하네스 설정)를 쓰려면 `README.md` 와 `90. Settings/Sharing/Setup Guide.md` 를 따른다.
 
 ---
 
@@ -78,7 +80,7 @@ LLM이 자동으로:
 
 ## 구조 미리보기
 
-초기화 후 vault는 이런 구조가 됩니다:
+킷 전체(v1.14.0)의 폴더 구조입니다. `CLAUDE-Template.md` 하나로 초기화한 볼트에는 `05. AI Research/`, `16. AI Research/`, `26. Personas/` 가 없습니다:
 
 ```
 My-LLM-Wiki/
@@ -86,23 +88,32 @@ My-LLM-Wiki/
 ├── index.md                # 마스터 인덱스
 ├── log.md                  # 변경 이력
 ├── 00. Inbox/              # 새 자료 임시 저장
+│   ├── 01. Articles/
+│   ├── 02. Papers/
+│   ├── 03. Transcripts/
+│   ├── 04. Clippings/
+│   └── 05. AI Research/
 ├── 10. Raw Sources/        # 불변 원본
 │   ├── 11. Articles/
 │   ├── 12. Papers/
 │   ├── 13. Books/
 │   ├── 14. Transcripts/
-│   └── 15. Clippings/
+│   ├── 15. Clippings/
+│   └── 16. AI Research/
 ├── 20. Wiki/               # LLM이 관리하는 위키
 │   ├── 21. Concepts/       # 개념
 │   ├── 22. Entities/       # 인물, 조직, 제품
 │   ├── 23. Guides/         # 가이드
 │   ├── 24. Maps/           # MOC (주제별 인덱스)
-│   └── 25. Questions/      # Research Question 카드 (RQ-{slug}.md)
+│   ├── 25. Questions/      # Research Question 카드 (RQ-{slug}.md)
+│   └── 26. Personas/       # 실존 인물 페르소나 카드 (Persona-{Entity}.md)
 ├── 30. Queries/            # 질의 결과 저장 (+ synthesis)
 ├── 40. Paper Analyses/     # 논문 12단 분석 ({citekey}/ 허브 + 원자)
 └── 80. References/         # 첨부 파일
     └── Attachments/
 ```
+
+킷 전체를 받았다면 여기에 `AGENTS.md` (CLAUDE.md 미러), `Core Context.md`, `90. Settings/` (템플릿 12종, 에이전트 설정 정본, 스크립트) 와 점폴더 `.claude/` · `.codex/` · `.agents/` · `.gemini/` 가 더 있다. 전체 트리는 `README.md` 의 Structure 절.
 
 ---
 
@@ -133,7 +144,7 @@ My-LLM-Wiki/
 | 도구 | 용도 | 필수? |
 |------|------|-------|
 | **Obsidian** | wiki 탐색, Graph View | 필수 |
-| **Claude Code** | wiki 관리 LLM | 필수 |
+| **Claude Code** (또는 Codex 등 다른 에이전트) | wiki 관리 LLM | 필수 |
 | **Obsidian Web Clipper** | 웹 기사 → markdown 변환 | 권장 |
 | **Dataview** (plugin) | frontmatter 기반 동적 테이블 | 선택 |
 | **Git** | wiki 버전 관리 | 권장 |
@@ -143,7 +154,7 @@ My-LLM-Wiki/
 ## FAQ
 
 **Q: 어떤 LLM 에이전트를 써야 하나요?**
-Claude Code 권장 (CLAUDE.md 네이티브 지원). **Codex 도 1급 지원** — `.codex/commands/` (10) + `.agents/skills/` (10) + `AGENTS.md` 미러가 함께 포함되어 같은 operation 을 그대로 실행. Cursor, Windsurf 등은 `AGENTS.md` 를 schema 로 참조. 현재 command set 은 `CLAUDE.md` / `README.md` 참조.
+Claude Code 권장 (CLAUDE.md 네이티브 지원). **Codex 도 1급 지원** — `.agents/skills/` (11) + `.codex/commands/` (adapter 11) + `AGENTS.md` 미러가 함께 포함되어 같은 operation 을 그대로 실행한다. Codex 에서는 `$ingest` 처럼 부르고, 프로젝트를 신뢰해야 `.codex/config.toml` 과 훅이 적용된다. Antigravity, Gemini CLI, Cursor, Windsurf 등은 `AGENTS.md` 와 `.agents/skills/` 를 읽는다. 하네스별 차이는 `README.md` 의 "Use it with your agent" 절, 현재 command set 은 `CLAUDE.md` / `README.md` 참조.
 
 **Q: 어떤 주제에 쓸 수 있나요?**
 아무 주제나 — AI 연구, 독서 노트, 경쟁 분석, 수업 정리, 취미 deep-dive 등.

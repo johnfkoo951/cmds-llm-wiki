@@ -11,6 +11,8 @@ Use this skill when the user asks to run `/ingest` or to ingest a URL, file, raw
 
 Read `.codex/commands/ingest.md` and follow it as the runtime entrypoint. Always read [[Core Context]] first.
 
+Other harnesses that discover this skill (Antigravity, Gemini CLI, Cursor, and others) follow the same adapter and translate its tool names with the Runtime Tool Compatibility Rules in `AGENTS.md`.
+
 ## Non-Negotiables
 
 - Ask the collection-purpose question unless the user explicitly asked you to infer it.
@@ -27,4 +29,4 @@ Read `.codex/commands/ingest.md` and follow it as the runtime entrypoint. Always
 
 - Codex command: `.codex/commands/ingest.md`
 - Claude mirror: `.claude/commands/ingest.md`
-- Hooks: `.codex/hooks/validate-raw-source.sh`, `.codex/hooks/qmd-reindex.sh`
+- Hook: `.codex/hooks/post-write.sh` (coordinator: runs `validate-raw-source.sh` on each touched Raw Source, then queues `qmd-reindex.sh` once). Without hooks, check `## Original Content` by hand and run `qmd update` after writing.

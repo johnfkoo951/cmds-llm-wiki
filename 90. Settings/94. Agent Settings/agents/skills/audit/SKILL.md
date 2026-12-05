@@ -11,6 +11,8 @@ Use this skill when the user asks for a whole-vault audit, MOC-level audit, conf
 
 Read `.codex/commands/audit.md` and follow it as the runtime entrypoint. Always read [[Core Context]] first.
 
+Other harnesses that discover this skill (Antigravity, Gemini CLI, Cursor, and others) follow the same adapter and translate its tool names with the Runtime Tool Compatibility Rules in `AGENTS.md`.
+
 ## Non-Negotiables
 
 - Audit is read-only on Wiki pages; page mutations happen through later `/verify`.

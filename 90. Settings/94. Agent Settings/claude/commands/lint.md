@@ -1,7 +1,7 @@
 ---
 description: Run comprehensive wiki health check — orphans, broken links, contradictions, stale pages, index sync, MOC coverage, v2/v4/v5 frontmatter coverage, Core Context freshness, and cross-vault link integrity (mainVaultRelated/mainVaultCmds).
 allowed-tools: Read, Edit, Glob, Grep, Bash, mcp__qmd__query
-# Antigravity equivalents: view_file, write_to_file, replace_file_content, list_dir, grep_search, run_command
+# Other harnesses: translate tool names with AGENTS.md § Runtime Tool Compatibility Rules.
 ---
 
 # /lint — LLM Wiki Lint / Health Check
@@ -15,7 +15,7 @@ Run a comprehensive health check on the LLM Wiki. Follow CLAUDE.md rules strictl
 ### Step 1: Inventory
 
 Read `index.md` to get the current wiki catalog. Then scan actual files:
-- Glob `20. Wiki/**/*.md` for all wiki pages (in 21-24 subfolders)
+- Glob `20. Wiki/**/*.md` for all wiki pages (in 21-26 subfolders)
 - Glob `10. Raw Sources/**/*.md` for all raw sources (in 11-16 subfolders)
 - Compare index.md entries with actual files
 

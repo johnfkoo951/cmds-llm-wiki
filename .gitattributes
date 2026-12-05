@@ -1,0 +1,6 @@
+# Shell, Python and Ruby scripts must keep LF line endings on every checkout.
+# With core.autocrlf=true (the Git for Windows default) the hook scripts would
+# otherwise be checked out with CRLF and fail under bash.
+*.sh text eol=lf
+*.py text eol=lf
+*.rb text eol=lf

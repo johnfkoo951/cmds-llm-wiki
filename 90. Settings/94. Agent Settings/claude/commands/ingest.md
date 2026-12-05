@@ -1,7 +1,7 @@
 ---
 description: Ingest a source (URL/file/text) into Raw Sources + compile 10~15 Wiki pages, with mandatory user-purpose gate and mothership cross-linking.
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash, WebFetch, mcp__qmd__query
-# Antigravity equivalents: view_file, write_to_file, replace_file_content, list_dir, grep_search, run_command, read_url_content
+# Other harnesses: translate tool names with AGENTS.md § Runtime Tool Compatibility Rules.
 ---
 
 # /ingest — LLM Wiki Ingest
@@ -531,7 +531,7 @@ Keys introduced by this mode (camelCase per schema conventions):
 
 ### Hook Interaction
 
-The `validate-raw-source.sh` PostToolUse hook enforces `## Original Content` presence. Book stubs **satisfy this by design** (placeholder block is non-empty). If the hook is upgraded to also check body substantiveness, it should exempt `status: stub`. Document this expectation here so future hook edits stay aware.
+The PostToolUse hook `post-write.sh` runs `validate-raw-source.sh` on every touched Raw Source. It enforces two checks: Check 1 — the `## Original Content` heading is present; Check 2 — the body is substantive (20+ non-empty lines or 2000+ characters, counted to EOF or a trailing `## Metadata` section). Book stubs pass because **`status: stub` is exempt from Check 2 only**; Check 1 still applies, so every stub keeps the heading. Keep this exemption when editing the hook.
 
 ### Visual Pattern
 
