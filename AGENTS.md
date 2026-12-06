@@ -94,7 +94,7 @@ This file is the **Schema Layer** of the CMDS LLM Wiki. It governs how LLMs (Cod
 
 **모든 operation 전에 [[Core Context]] 를 먼저 읽는다.**
 
-해당 노트는 (1) 사용자의 정체성·7 재활용 축·철학 + (2) **옵션**: 별도 mothership 볼트가 있다면 그 시스템 파일 snapshot 을 담는다. 이 맥락 없이는 LLM Wiki 의 모든 operation 이 "목적 없는 자동 정리" 로 전락한다.
+해당 노트는 (1) 사용자의 정체성·재활용 축(§2)·철학 + (2) **옵션**: 별도 mothership 볼트가 있다면 그 시스템 파일 snapshot 을 담는다. 이 맥락 없이는 LLM Wiki 의 모든 operation 이 "목적 없는 자동 정리" 로 전락한다.
 
 ### (옵션) Mothership 볼트가 있는 경우
 
@@ -167,7 +167,8 @@ Mothership pattern 예시: [cmds-system-files](https://github.com/johnfkoo951/cm
 **규칙**:
 - `21~24` 페이지는 `type: wiki-page`, `25. Questions` 카드는 `type: research-question`, `26. Personas` 카드는 `type: persona` frontmatter 사용
 - 관련 Raw Source를 `source` 프로퍼티로 역참조
-- 모든 주장에 출처 명시 (Wiki 내 링크 또는 Raw Source 참조)
+- 모든 주장에 출처 명시 (Wiki 내 링크 또는 Raw Source 참조). 본문 안에 출처를 길게 풀어 쓰지 않고 **각주**로 단다 — 문장 끝에 `[^key]`, 정의는 `## Sources` 아래 `[^key]: 출처`. 같은 출처는 같은 key 를 다시 쓴다
+- **페이지 본문 구조**: `Key Insight` 콜아웃 → `## Overview` → 내용 섹션 → `## Related` → `## Sources` → `## Open Questions`. 고정 이름은 앞의 둘과 뒤의 셋뿐이다. 가운데는 `## Details` 하나로 묶지 않고 내용을 말해 주는 이름(작동 원리 · 트레이드오프 · 연혁 · 대회와 결과 등)으로 필요한 만큼 둔다. `## Sources` 는 각주가 있을 때, `## Open Questions` 는 질문이 있을 때만 둔다
 - Cross-reference: 관련 개념은 반드시 `[[wikilink]]`로 연결
 - 모순 발견 시 `> [!warning] Contradiction` callout으로 플래그
 - To-do/미해결 항목은 `> [!question] Open Question` callout 사용
@@ -251,6 +252,7 @@ Cursor, Windsurf, OpenCode, GitHub Copilot, Amp, goose, Kiro 도 루트 `AGENTS.
 Claude Code 의 subagent·agent team, Codex 의 built-in collaboration 같은 multi-agent orchestrator 를 쓸 때의 규약이다. 대형 `/audit` 처럼 fan-out 이 자연스러운 operation 에만 적용하고, 단일 operation 은 orchestrator 가 로컬로 수행한다.
 
 - **Single-writer 규약**: `index.md`, `log.md`, 그리고 모든 Raw Source/Wiki 파일 쓰기는 **orchestrator 만** 수행하거나, worker 별 write set 이 **완전히 disjoint** 해야 한다. 두 worker 가 같은 파일(특히 `index.md`·`log.md`)을 동시에 쓰면 손상된다. worker 는 결과를 반환하고 orchestrator 가 직렬로 반영한다.
+- **작업 폴더도 disjoint**: 최종 파일뿐 아니라 초안·스크래치 폴더도 worker 마다 따로 둔다 (예: `tmp/worker-1/`). 공유 폴더(`bodies/` 하나)에 초안을 모으고 각 worker 의 반영 스크립트가 폴더 전체를 쓰면, 다른 worker 의 페이지를 덮어쓴다. 반영 스크립트는 자기 write set 에 든 파일만 쓰고, orchestrator 는 반영 뒤 `git diff --stat` 으로 write set 밖의 변경이 없는지 확인한다.
 - **Generator ≠ Verifier**: 페이지를 컴파일한 worker(또는 pass)는 그 페이지를 `/verify` 하지 않는다. 검증은 별도 worker 에게 맡긴다. 같은 모델이 컴파일과 검증을 함께 하면 "verifier rubber-stamp" 실패 모드다.
 - **Gate 는 orchestrator/사람만**: `explored`/`verified` flip, 페이지 삭제, confidence 상향은 worker 가 자동으로 하지 않는다. orchestrator 가 사용자 확인 후 처리한다.
 - **Web = suspicion-only**: worker 가 웹에서 가져온 것은 immutable Raw Source(`## Original Content`) 로 먼저 보존한 뒤에만 claim 근거가 된다. 검증된 claim 을 worker 가 덮어쓰지 않는다.
@@ -294,7 +296,7 @@ Claude Code 의 subagent·agent team, Codex 의 built-in collaboration 같은 mu
 
 새 source가 `00. Inbox/`에 들어오면:
 
-0. **🎯 목적 질문 (미래의 나에게 보내는 편지)**: LLM은 사용자에게 **단일 질문** 을 던진다 — "이 소스를 왜 수집했나요? (7 재활용 축: PhD / 학술 / 강의 / 컨설팅 / CMDS 시스템 / 에세이 / 제품 중 어디에 쓰일 예정인가요?)". 답변 없이 ingest 하지 않음. 답변은 `collectionPurpose` 프로퍼티에 기록.
+0. **🎯 목적 질문 (미래의 나에게 보내는 편지)**: LLM은 사용자에게 **단일 질문** 을 던진다 — "이 소스를 왜 수집했나요? ([[Core Context]] §2 재활용 축 중 어디에 쓰일 예정인가요?)". 답변 없이 ingest 하지 않음. 답변은 `collectionPurpose` 프로퍼티에 기록.
 0-a. **🔗 메인 볼트 연결 검색 (옵션, mothership 운영 시만)**: 사용자 답변을 받으면 **메인 볼트에서 유사 노트·개념을 검색** 한다 (`mcp__qmd__query` vec/hyde + `Grep` path=`{PATH_TO_YOUR_MOTHERSHIP_VAULT}`). 2~5개 후보를 `mainVaultRelated` 프로퍼티에 기록하고 사용자에게 확인. mothership 이 없다면 이 단계는 건너뜀.
 1. **분석**: source의 핵심 주제, 엔티티, 개념 추출
 2. **저장**: `10. Raw Sources/{적절한 하위폴더}/`로 이동 (원본 보존). Raw Source frontmatter에 `collectionPurpose`, `mainVaultRelated`, `mainVaultCmds` 추가.
@@ -534,7 +536,7 @@ harness 정의 파일(`.claude/commands/*`, `.codex/commands/*`, `.agents/skills
 - `date ingested`: 인제스트 일시 (Book Ingest stub 의 경우 scaffold 날짜)
 - `category`: Articles / Papers / Books / Transcripts / Clippings / AI Research
 - `status`: **(v2 신설)** `ingested` (기본) / `stub` (Book Ingest 미독서) / `reading` (독서 중) / `completed` (독서 완료 + Wiki 컴파일 완료). 표준 ingest 는 `ingested` 만 사용.
-- `collectionPurpose`: **(필수, v2 신설)** 사용자가 명시한 수집 목적 — 미래의 나에게 보내는 편지. 7 재활용 축 중 하나 이상. 예: `"PhD 연구 — AI readiness 측정 도구"`, `"컨설팅 deliverable — 기업 임원교육 사례"`
+- `collectionPurpose`: **(필수, v2 신설)** 사용자가 명시한 수집 목적 — 미래의 나에게 보내는 편지. [[Core Context]] §2 재활용 축 중 하나 이상. 형식: `축 — 메모`, 축을 역할 → 쓰임새 2단으로 둔 볼트는 `역할 / 쓰임새 — 메모`. 예: `"학술 연구 — AI readiness 측정 도구"`, `"컨설턴트 / 임원교육 — 기업 사례"`
 - `mainVaultRelated`: **(v2 신설, v1.11.1 형식 갱신)** ingest 시 메인 볼트에서 검색된 유사 노트 2~5개 — 표준은 advanced-uri: `[노트명](obsidian://advanced-uri?vault={your-mothership-vault-name}&filepath=URL_ENCODED_PATH.md)` (모선 볼트에 Advanced URI 플러그인 필요 · 미설치 시 `[노트명](obsidian://open?vault=...&file=PATH_WITHOUT_MD)` 폴백) (ingest Step 0-a 에서 stat 검증한 값만 사용)
 - `mainVaultCmds`: **(v2 신설)** 관련 CMDS 카테고리 — `"[[📚 601 Knowledge Management]]"` quoted wikilink (메인 볼트 기준이므로 이 볼트에서는 resolve 안 되지만 메타데이터로 보존)
 
@@ -564,7 +566,7 @@ harness 정의 파일(`.claude/commands/*`, `.codex/commands/*`, `.agents/skills
 **Query Result** (`type: query-result`):
 - `query`: 원래 질문
 - `source`: 참조한 Wiki 페이지
-- `reusableFor`: **(v2 신설, 선택)** 7 재활용 축 중 어디에 쓰일지
+- `reusableFor`: **(v2 신설, 선택)** [[Core Context]] §2 재활용 축 중 어디에 쓰일지
 
 **Synthesis** (`type: synthesis`, v6.1 신설 — 능동 논증층):
 - `30. Queries/` 에 query-result 와 **같은 폴더**, `type` 으로만 구분 (폴더 분할 안 함 — 결정 근거 아래). Query 가 *반응형 답변* 이면 Synthesis 는 *능동적 논증 구성*: thesis statement + 근거 claim(각 인용) + 반론 + gap + 타깃 산출물.
@@ -573,7 +575,7 @@ harness 정의 파일(`.claude/commands/*`, `.codex/commands/*`, `.agents/skills
 - `supports`: 근거가 되는 Wiki 페이지·Research Question `[[link]]` 목록
 - `counters`: 반론·경쟁 가설 (본문 `> [!warning]` 로도 보존)
 - `cites`: **(권장)** 인용 문헌 citekey 목록 — Citation Standard(옵션) 채택 시 `## References` 의 원천
-- `reusableFor`: 7 재활용 축
+- `reusableFor`: [[Core Context]] §2 재활용 축
 - 공통 7 필수 + `## Thesis` / `## Argument` (claim + 근거) / `## Counter-arguments` / `## Gap` / (`## References`) 섹션.
 
 > [!info] 폴더 결정 — `30. Queries/` 를 쪼개지 않는다

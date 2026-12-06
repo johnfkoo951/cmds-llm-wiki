@@ -4,7 +4,7 @@ description: Ingest a URL, file, or inbox item into Raw Sources and compile dura
 
 # /ingest — Codex LLM Wiki Ingest
 
-Follow [[AGENTS.md]] first. Read [[Core Context]] once per session before ingest so the source is tied to the user's 7 reuse axes.
+Follow [[AGENTS.md]] first. Read [[Core Context]] once per session before ingest so the source is tied to the user's reuse axes ([[Core Context]] §2).
 
 ## Codex Tool Map
 
@@ -19,7 +19,7 @@ Follow [[AGENTS.md]] first. Read [[Core Context]] once per session before ingest
 
 Ask exactly one collection-purpose question before ingest:
 
-> 미래의 내가 이 자료를 다시 볼 때 — 왜 수집했고, 어디에 쓸 예정인지 한 줄 남겨주세요. 재활용 축: (1) PhD (2) 학술 (3) 강의 (4) 컨설팅 (5) CMDS 시스템 (6) 에세이 (7) 제품.
+> 미래의 내가 이 자료를 다시 볼 때 — 왜 수집했고, 어디에 쓸 예정인지 한 줄 남겨주세요. 재활용 축: [[Core Context]] §2 에 정의된 축 중에서 고릅니다.
 
 If the user says to infer automatically, infer from the source plus [[Core Context]] and record the reasoning in `collectionPurpose`.
 
@@ -98,6 +98,8 @@ verificationStatus: unverified
 ```
 
 Use `explored: true` only after a human or agent has completed the Exploration Gate check and documented it in the page body.
+
+Page body: `Key Insight` callout → `## Overview` → middle sections named for their content (not one `## Details`) → `## Related` → `## Sources` (footnote definitions `[^key]: …`) → `## Open Questions`. Cite with `[^key]` footnotes rather than inline provenance; omit `## Sources` with no footnotes and `## Open Questions` with no questions. Details: `.claude/commands/ingest.md` Step 3.
 
 When possible, classify the page for later `/verify`:
 

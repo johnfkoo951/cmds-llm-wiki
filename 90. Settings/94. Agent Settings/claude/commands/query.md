@@ -8,7 +8,7 @@ allowed-tools: Read, Write, Edit, Glob, Grep, mcp__qmd__query
 
 Answer a question by searching the wiki, synthesizing information, and optionally saving the result.
 
-> **🧭 Prerequisite**: [[Core Context]] once per session. Tailor answers to the user's 7 reuse axes (PhD / 학술 / 강의 / 컨설팅 / CMDS / 에세이 / 제품) — a good answer connects to at least one axis.
+> **🧭 Prerequisite**: [[Core Context]] once per session. Tailor answers to the user's reuse axes ([[Core Context]] §2) — a good answer connects to at least one axis.
 
 ## Input
 
