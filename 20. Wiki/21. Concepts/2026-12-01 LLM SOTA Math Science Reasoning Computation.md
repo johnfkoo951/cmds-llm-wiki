@@ -102,6 +102,12 @@ Kimi K3.1 Pro가 오픈 모델 중 최강권 (GPQA ~93%+, FrontierMath 오픈 �
 
 ---
 
+## Related
+
+- [[LLM Wiki Pattern]] — 이 스냅샷을 쌓아 두는 방식
+
+---
+
 ## Sources
 
 - llmbenchmark.ai (Nov 30, 2026)

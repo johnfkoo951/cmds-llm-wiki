@@ -13,14 +13,14 @@ allowed-tools: Read, Edit, Glob, Grep, Bash, mcp__qmd__query
 - `/lint` 또는 `/status` 가 "Core Context > 30 days old" 또는 "mothership drift" flag 했을 때
 - (mothership 운영 시) 메인 볼트 시스템 파일 major version 변경
 - 사용자가 새 에세이·manifesto 를 발행했을 때 — §4 철학 갱신 필요
-- 7 재활용 축(§2) 이 바뀌었을 때 (예: 새 역할 추가, 기존 축 제거)
+- 재활용 축(§2) 이 바뀌었을 때 (예: 새 역할 추가, 기존 축 제거)
 - 연속성 선언(§1) 이 업데이트 필요할 때
 
 ## Process
 
 ### Step 1: Load Current Core Context
 
-Read [[Core Context]] frontmatter `snapshot_date` 및 현재 §1 (정체성), §2 (7 재활용 축), §3 (프레임워크), §4 (철학), §5 (mothership 참조).
+Read [[Core Context]] frontmatter `snapshot_date` 및 현재 §1 (정체성), §2 (재활용 축), §3 (프레임워크), §4 (철학), §5 (mothership 참조).
 
 ### Step 2: (옵션) Re-Read Mothership System Files
 

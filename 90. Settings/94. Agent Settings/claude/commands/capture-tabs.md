@@ -50,7 +50,7 @@ Resolve these fields from the user's prompt or the visible browser session:
 - `platforms`: ChatGPT, Gemini, Grok, Claude, Perplexity, and any source sites
 - `captureMode`: `transcript`, `manifest-only`, `curated-excerpts`, or `mixed`
 - `nextStep`: `inbox-only`, `run-inbox`, or `ingest-now`
-- `collectionPurpose`: one of the 7 reuse axes, if already known
+- `collectionPurpose`: one of the reuse axes in [[Core Context]] §2, if already known
 
 If the topic or target tab group is ambiguous, ask one concise question before operating Chrome.
 

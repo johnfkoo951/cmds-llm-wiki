@@ -86,6 +86,19 @@ Read `Core Context.md` frontmatter `snapshot_date`. If §5 has mothership system
 
 If mothership files changed AFTER `snapshot_date` (or `snapshot_date` > 30 days old): suggest running `/refresh-context`.
 
+### Step 9b: Page Body Format
+
+Run the read-only checker over `20. Wiki/` (`type: wiki-page` only):
+
+```bash
+python3 "90. Settings/Scripts/check-wiki-pages.py" .          # errors + warnings
+python3 "90. Settings/Scripts/check-wiki-pages.py" . --quiet  # errors only
+```
+
+- **Errors** (exit 1): `## Overview` or `## Related` missing; fixed sections out of order (Overview < Related < Sources < Open Questions); a `[^key]` footnote with no definition or a definition never cited; a definition outside `## Sources`.
+- **Warnings**: no Key Insight callout; `## Details` as the only middle section (rename for content); empty `## Sources`.
+- Report counts and the first 10 findings. Fix errors in place; list warnings as recommendations, never bulk-rename sections without the user's ok.
+
 ### Step 10: Cross-Vault Link Check (mothership only)
 
 > **Only runs if a mothership vault is configured** in Core Context §5. If you run this LLM Wiki standalone, skip this step.
@@ -191,5 +204,6 @@ Report in this format:
 8. **v4 Quality Coverage**: `explored` / Bias Check coverage %
 9. **v5 Verification Coverage**: `claimType` / `evidenceScope` / `verificationStatus` coverage %
 10. **Core Context**: snapshot age + mothership drift
+10b. **Page Body Format**: `check-wiki-pages.py` error/warning counts + first 10 findings
 11. **Cross-Vault Integrity**: broken `mainVaultRelated` URLs (count + sample), broken `mainVaultCmds` categories (count + sample), suggested fixes per broken link (mothership only)
 12. **Recommendations**: suggested improvements (top 10 actions)
