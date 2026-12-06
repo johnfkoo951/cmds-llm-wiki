@@ -8,7 +8,7 @@ allowed-tools: Read, Write, Glob, Grep, Bash, mcp__qmd__query
 
 Run a vault-wide audit against the same 3 criteria as `/verify`, but at scale via MOC-cluster strategy + prioritized sampling. Produces a structured health report and queues `/verify` actions for the highest-impact pages.
 
-> **🧭 Prerequisite**: Read [[Core Context]] once per session — Phase B consistency check needs the user's 7 reuse axes for purpose-alignment scoring.
+> **🧭 Prerequisite**: Read [[Core Context]] once per session — Phase B consistency check needs the user's reuse axes ([[Core Context]] §2) for purpose-alignment scoring.
 
 > **Relation to /verify**: `/audit` does NOT verify every page individually — that would take hundreds of LLM calls. It surfaces **drift patterns** and **prioritizes** the next `/verify` calls. Think of it as the planner; `/verify` is the worker.
 
@@ -204,7 +204,7 @@ tags:
   - vault-health
 source:
   - "Wiki snapshot @ YYYY-MM-DD"
-reusableFor: "(5) CMDS 시스템 — wiki self-maintenance"
+reusableFor: "{wiki 운영에 해당하는 §2 축} — wiki self-maintenance"
 ---
 ```
 

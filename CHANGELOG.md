@@ -4,6 +4,16 @@
 
 ---
 
+## Unreleased (제안) — 재활용 축 일반화 + 페이지 본문 구조 + 형식 검사
+
+- **재활용 축을 사용자 정의로**: Core Context §2 는 "본인 맞게 추가/삭제" 라고 하는데, `CLAUDE.md`·`AGENTS.md`·명령 문서 12곳이 원 저자의 7축(PhD / 학술 / 강의 / 컨설팅 / CMDS / 에세이 / 제품)을 그대로 적고 있었다. 목적 질문, `collectionPurpose`·`reusableFor` 설명, `/query`·`/verify`·`/audit`·`/capture-tabs`·`/refresh-context` 가 모두 "[[Core Context]] §2 의 축" 을 가리키게 바꿨다.
+- **역할 → 쓰임새 2단 (선택)**: 역할이 여럿인 사용자를 위해 Core Context §2 와 `/onboard` Q5 에 2단 배치를 선택지로 추가. 이때 `collectionPurpose` 는 `역할 / 쓰임새 — 메모`.
+- **페이지 본문 구조** (`CLAUDE.md`·`AGENTS.md` Layer 2 규칙, `Template_Wiki Page`, `/ingest` Step 3): 고정 이름은 `Key Insight` → `## Overview` 와 `## Related` → `## Sources` → `## Open Questions` 뿐이다. 가운데는 `## Details` 하나 대신 내용을 말해 주는 이름(작동 원리 · 트레이드오프 · 연혁 …)으로 둔다. 동봉 예시 13개 중 7개가 이미 이렇게 쓰고 있어 규칙을 관행에 맞췄다. 출처는 본문에 풀어 쓰지 않고 각주(`[^key]` → `## Sources` 아래 정의)로 단다. 빈 `## Sources`·`## Open Questions` 는 두지 않는다.
+- **신규 `90. Settings/Scripts/check-wiki-pages.py`** (읽기 전용): `type: wiki-page` 의 필수 섹션·순서, 각주 짝(정의 없는 표시, 쓰이지 않는 정의, `## Sources` 밖 정의)을 오류로, Key Insight 누락·`## Details` 단독·빈 Sources 를 경고로 보고한다. 코드 블록과 인라인 코드는 무시. `/lint` Step 9b (Claude·Codex·공유 스킬) 에 연결.
+- **예시 수정**: `2026-12-01 LLM SOTA …` 에 빠져 있던 `## Related` 추가 (검사기가 찾은 유일한 오류).
+- **Multi-Agent 규약**: 초안·스크래치 폴더도 worker 마다 분리. 공유 초안 폴더를 쓰면 반영 스크립트가 다른 worker 의 페이지를 덮어쓴다 (실제 볼트에서 54쪽 병렬 개편 중 겪은 일).
+- 업그레이드: 새 스크립트 1개와 문서 수정뿐. 링크 구조 변경 없음.
+
 ## v1.14.0 — 2026-12-05 (Codex 훅 실동작 + 다른 하네스 진입점 + 영어 README)
 
 - **Codex 훅이 실제로 동작한다**: 옛 Codex 훅은 `tool_input.file_path` 만 읽었다. Codex 의 `apply_patch` 는 경로를 `tool_input.command` 의 패치 본문에 담으므로 Raw Source 검증과 재색인이 둘 다 조용히 건너뛰어졌다. `.codex/hooks.json` 도 `{PATH_TO_YOUR_LLM_WIKI}` 절대경로를 사용자가 치환해야 했다. 이제 matcher 는 `apply_patch|Edit|Write` 이고, 명령은 현재 폴더에서 `.obsidian` 이 있는 볼트 루트까지 올라가 훅을 찾는다. 절대경로·placeholder·git 이 필요 없다.

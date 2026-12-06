@@ -8,7 +8,7 @@ allowed-tools: Read, Edit, Write, Glob, Grep, Bash, mcp__qmd__query
 
 Verify that one Wiki page meets quality requirements as an LLM Wiki knowledge unit. Follow CLAUDE.md rules strictly (YAML: 2 spaces, Body: TAB, wikilinks in YAML quoted).
 
-> **🧭 Prerequisite**: Read [[Core Context]] once per session — needed for Phase 2.4 alignment against user's 7 reuse axes.
+> **🧭 Prerequisite**: Read [[Core Context]] once per session — needed for Phase 2.4 alignment against the user's reuse axes ([[Core Context]] §2).
 
 ## Input
 
@@ -40,7 +40,7 @@ Four reference frames:
 - **vs source** — claims actually supported by cited Raw Source verbatim (anti-hallucination)
 - **vs other Wiki pages** — no cross-page contradictions
 - **vs CLAUDE.md policies** — layer / naming / frontmatter conventions
-- **vs Core Context** — connected to ≥1 of the user's 7 reuse axes
+- **vs Core Context** — connected to ≥1 of the user's reuse axes ([[Core Context]] §2)
 
 > **Conflicts are flagged `disputed`, not deleted.** Both sides preserved with cross-link callouts until new evidence resolves the conflict. Deletion is a last resort reserved for verifiable factual errors (e.g., hallucinated number with no source support).
 
@@ -149,7 +149,7 @@ For each conflict:
 
 **2.4 Core Context alignment**
 
-Check page's `mainVaultCmds` + `tags` for connection to ≥1 of the 7 reuse axes (PhD / 학술 / 강의 / 컨설팅 / CMDS / 에세이 / 제품). If none → soft flag "orphaned from user purpose" (not a hard fail, but lowers confirmability).
+Check page's `mainVaultCmds` + `tags` for connection to ≥1 of the reuse axes in [[Core Context]] §2. If none → soft flag "orphaned from user purpose" (not a hard fail, but lowers confirmability).
 
 **Verdict**: list of conflicts grouped by reference frame, each with proposed action (`disputed` / fix / accept).
 

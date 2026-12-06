@@ -45,6 +45,7 @@ echo "Core Context status: $(grep -m1 '^status:' 'Core Context.md' 2>/dev/null)"
 
 **Q5 — Core Context §2 재활용 축 5–9개 (핵심)**
 - "이 소스가 어디 쓰일까"의 축. 7개 권장 (예: 학술/저술/강의/컨설팅/제품/에세이/커뮤니티). 너무 적으면 쏠리고 너무 많으면 무의미.
+- 역할이 여럿이면(예: 창업자·회계사·강사) 역할 → 쓰임새 2단으로 받는다. 이때 `collectionPurpose` 형식은 `역할 / 쓰임새 — 메모` (Core Context §2 의 tip 참고).
 
 **옵션 — §3 개인 프레임워크 / §4 철학 3–5개**
 - 있으면 채우고, 없으면 건너뜀(나중에 `/refresh-context`로 보강 가능).
