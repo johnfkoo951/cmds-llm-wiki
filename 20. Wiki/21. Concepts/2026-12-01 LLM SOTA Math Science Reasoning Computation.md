@@ -4,12 +4,17 @@ aliases:
   - 2026 LLM SOTA Math Science
   - Math Science Reasoning LLM Leaderboard
   - Frontier LLM Benchmarks Dec 2026
-description: 2026년 12월 1일 기준 수학·과학·연산·추리에 가장 강한 SOTA LLM 모델 정리 (FrontierMath, GPQA Diamond, ARC-AGI-2 기준).
+description: "Point-in-time snapshot (2026-12-01) of which frontier LLMs led on math, science, computation, and reasoning benchmarks such as FrontierMath, GPQA Diamond, and ARC-AGI-2. Kept as a worked example of a dated comparison page; figures come from leaderboard aggregators and are unverified."
 author:
   - Grok
   - Benjamin
+  - Claude
+model:
+  - "unrecorded"
+  - "claude-opus-5-5"
+effort: "default"
 date created: 2026-12-01T11:40
-date modified: 2026-12-01T11:45
+date modified: 2026-12-11
 tags:
   - llm
   - sota
@@ -19,24 +24,24 @@ tags:
   - reasoning
   - ai
 source:
-  - "[[llmbenchmark.ai]]"
-  - "[[Epoch AI FrontierMath]]"
-  - "[[GPQA Diamond]]"
-  - "[[ARC-AGI-2]]"
+  - "llmbenchmark.ai (2026-11-30)"
+  - "Epoch AI FrontierMath"
+  - "GPQA Diamond aggregators (BenchLeader, SuperIndex, Metatext)"
+  - "ARC Prize ARC-AGI-2 leaderboard"
 related:
   - "[[LLM Wiki Pattern]]"
-  - "[[Claude Fable 5.2]]"
-  - "[[GPT-6.2 Astra]]"
-  - "[[Gemini 4 Carbon]]"
 confidence: high
 layer: concepts
-status: active
+explored: false
+claimType: empirical
+evidenceScope: multi-source-mixed
+verificationStatus: unverified
 ---
 
 # 2026-12-01 LLM SOTA: Math, Science, Computation & Reasoning
 
 > [!tip] Key Insight
-> 연구 수준 수학은 **Claude Fable 5.2**가 최강, 추상적 추리는 **GPT-6.2 Astra**가 최강, 과학(GPQA)은 상위 모델들이 96~97%대에 밀집. 종합적으로는 Claude Fable 5.2가 가장 균형 잡힌.
+> 연구 수준 수학은 **Claude Fable 5.2**가 최강, 추상적 추리는 **GPT-6.2 Astra**가 최강, 과학(GPQA)은 상위 모델들이 96~97%대에 밀집. 종합적으로는 Claude Fable 5.2가 가장 균형 잡힌 모델이다.
 
 ---
 
@@ -99,6 +104,15 @@ Claude Fable 5.2 및 Claude Opus 5.5가 Coding Index, SWE-bench, Terminal-Bench 
 ## Open-weight
 
 Kimi K3.1 Pro가 오픈 모델 중 최강권 (GPQA ~93%+, FrontierMath 오픈 최고).
+
+---
+
+> [!note] Bias Check
+> Counter-argument: 수치는 리더보드 집계 사이트에서 가져왔고 각 모델 제공사나 벤치마크 운영처의 1차 자료와 대조하지 않았다. effort 단계와 하네스에 따라 1~2%p가 달라진다.
+> Data gap: 2026-12-01 하루의 스냅샷이다. 이후 순위는 바뀔 수 있으므로 새 스냅샷은 날짜를 붙인 새 페이지로 남긴다.
+
+> [!note] Update
+> 2026-12-11: 킷 스키마에 맞췄다. description을 영어로 바꾸고 provenance(`model`·`effort`)와 v4/v5 키를 더했다. 킷 안에 없는 페이지를 가리키던 `source`·`related` 링크는 출처 이름 문자열로 바꿨다. 원 작성 모델은 기록이 없어 `unrecorded`로 둔다. 본문 수치는 바꾸지 않았다.
 
 ---
 
