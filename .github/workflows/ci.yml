@@ -1,0 +1,23 @@
+name: ci
+
+# Every pull request and every push to main builds the release ZIP the same
+# way release.yml does and tests the unpacked kit. Nothing is published here.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  pack-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Version surfaces agree
+        run: python3 -I .github/scripts/check-release-docs.py
+
+      - name: Build the ZIP, unpack it, test what ships
+        run: bash .github/scripts/pack-test.sh HEAD --check-links

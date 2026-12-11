@@ -1,0 +1,71 @@
+name: release
+
+# Pushing a tag vX.Y.Z publishes that version:
+#   1. the tag must equal the version in CLAUDE.md, AGENTS.md, CHANGELOG and READMEs
+#   2. the ZIP is git archive of the tagged commit and must pass pack-test
+#   3. the GitHub Release is created from the CHANGELOG section, with the
+#      exact ZIP that passed and its SHA-256
+# Re-running is safe: an existing Release only gets its assets replaced.
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tag matches every version surface
+        run: >
+          python3 -I .github/scripts/check-release-docs.py
+          --tag "$GITHUB_REF_NAME"
+          --notes-out "$RUNNER_TEMP/notes.md"
+          --title-out "$RUNNER_TEMP/title.txt"
+
+      - name: Build and test the ZIP that will ship
+        run: bash .github/scripts/pack-test.sh HEAD --out dist --check-links --release
+
+      - name: Publish the Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG="$GITHUB_REF_NAME"
+          ZIP="dist/cmds-llm-wiki-$TAG.zip"
+          SHA="$(cut -d' ' -f1 "$ZIP.sha256")"
+          {
+            cat "$RUNNER_TEMP/notes.md"
+            echo
+            echo "---"
+            echo
+            echo "**Download**: \`cmds-llm-wiki-$TAG.zip\` · SHA-256 \`$SHA\`"
+            echo
+            echo "Built by CI from \`$TAG\` (\`$GITHUB_SHA\`) with \`git archive\`. This exact file passed pack-test."
+          } > "$RUNNER_TEMP/body.md"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$ZIP" "$ZIP.sha256" --clobber
+            STATUS="existing Release, assets replaced"
+          else
+            gh release create "$TAG" "$ZIP" "$ZIP.sha256" \
+              --verify-tag --latest \
+              --title "$(cat "$RUNNER_TEMP/title.txt")" \
+              --notes-file "$RUNNER_TEMP/body.md"
+            STATUS="Release created"
+          fi
+          {
+            echo "### $TAG — $STATUS"
+            echo
+            echo "| item | value |"
+            echo "|---|---|"
+            echo "| commit | \`$GITHUB_SHA\` |"
+            echo "| asset | \`$(basename "$ZIP")\` ($(stat -c %s "$ZIP") bytes) |"
+            echo "| sha256 | \`$SHA\` |"
+          } >> "$GITHUB_STEP_SUMMARY"

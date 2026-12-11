@@ -1,0 +1,69 @@
+{
+  "about": "What may ship in the public kit. Read by .github/scripts/check-public-boundary.py on the extracted release ZIP. Only generic rules live here, because this file is public. Maintainer-private names (vaults, hosts, apps) go in a local, uncommitted patterns file: see .github/RELEASING.md. Maintainer-only: .github/ is not in the ZIP.",
+  "forbidden": [
+    {
+      "id": "macos-home-path",
+      "pattern": "/Users/(?!you/|yourname/|username/|USER/|<|\\{|\\$)[A-Za-z0-9._-]+/",
+      "why": "A real macOS home path names a person and a machine. Use a placeholder such as {your-vault-path}."
+    },
+    {
+      "id": "windows-home-path",
+      "pattern": "[A-Za-z]:\\\\Users\\\\(?!you\\\\|yourname\\\\|username\\\\|<|\\{|%)[A-Za-z0-9._-]+\\\\",
+      "why": "A real Windows profile path names a person and a machine."
+    },
+    {
+      "id": "local-deep-link",
+      "pattern": "hook://file/|x-devonthink-item://",
+      "why": "Local bookmark links only resolve on the author's machine."
+    },
+    {
+      "id": "session-link-value",
+      "pattern": "^session-link:\\s*\"?[a-z][a-z0-9+.-]*://",
+      "why": "A filled session-link is a birth record of the author's own session."
+    },
+    {
+      "id": "public-ipv4",
+      "pattern": "\\b(?!(?:0|10|127)\\.)(?!192\\.168\\.)(?!172\\.(?:1[6-9]|2[0-9]|3[01])\\.)(?:25[0-5]|2[0-4][0-9]|1?[0-9]?[0-9])(?:\\.(?:25[0-5]|2[0-4][0-9]|1?[0-9]?[0-9])){3}\\b",
+      "why": "A public IP address points at someone's network."
+    },
+    {
+      "id": "personal-email",
+      "pattern": "[A-Za-z0-9._%+-]+@(gmail|naver|daum|hanmail|kakao|icloud|me|outlook|hotmail)\\.(com|net)",
+      "why": "Personal e-mail addresses."
+    }
+  ],
+  "allowedNames": [
+    "구요한 (author credit is allowed, decided 2026-12-11)"
+  ],
+  "contentRoots": [
+    "00. Inbox",
+    "10. Raw Sources",
+    "20. Wiki",
+    "30. Queries",
+    "40. Paper Analyses",
+    "80. References"
+  ],
+  "contentAllowlist": [
+    "10. Raw Sources/11. Articles/2026-04-02-Karpathy-LLM-Knowledge-Bases-X-Thread.md",
+    "10. Raw Sources/11. Articles/2026-04-12-Karpathy-LLM-Wiki.md",
+    "20. Wiki/21. Concepts/2026-12-01 LLM SOTA Math Science Reasoning Computation.md",
+    "20. Wiki/21. Concepts/3-Layer Architecture.md",
+    "20. Wiki/21. Concepts/Book Ingest Pattern.md",
+    "20. Wiki/21. Concepts/Cohort Token Economy.md",
+    "20. Wiki/21. Concepts/External Pre-processing Pattern.md",
+    "20. Wiki/21. Concepts/Idea Generation Pipeline.md",
+    "20. Wiki/21. Concepts/Ingest-Query-Lint Cycle.md",
+    "20. Wiki/21. Concepts/LLM Wiki Pattern.md",
+    "20. Wiki/21. Concepts/RAG vs Compiled Wiki.md",
+    "20. Wiki/21. Concepts/Track Classification and Research Gap Detection.md",
+    "20. Wiki/22. Entities/Andrej Karpathy.md",
+    "20. Wiki/22. Entities/Memex.md",
+    "20. Wiki/22. Entities/Vannevar Bush.md",
+    "20. Wiki/23. Guides/LLM Wiki Token Optimization Strategies.md",
+    "20. Wiki/23. Guides/Obsidian Tooling for LLM Wiki.md",
+    "20. Wiki/24. Maps/Explored 학습 보드.base",
+    "20. Wiki/24. Maps/MOC-Knowledge Management.md",
+    "20. Wiki/24. Maps/MOC-LLM Wiki Guide.md"
+  ],
+  "openReleaseItems": []
+}

@@ -4,3 +4,6 @@
 *.sh text eol=lf
 *.py text eol=lf
 *.rb text eol=lf
+
+# Maintainer-only files stay out of the release ZIP (git archive).
+.github export-ignore

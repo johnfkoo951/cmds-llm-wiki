@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Before any vX.Y.Z tag leaves this machine, build and test the exact ZIP the
+# release will ship, including the maintainer-private boundary patterns that
+# only exist locally (CI cannot see them).
+# Install once per clone:  git config core.hooksPath .github/hooks
+set -u
+zero=0000000000000000000000000000000000000000
+root="$(git rev-parse --show-toplevel)"
+while read -r local_ref local_sha remote_ref remote_sha; do
+	case "$remote_ref" in
+		refs/tags/v*)
+			[ "$local_sha" = "$zero" ] && continue
+			echo "[pre-push] pack-test ${remote_ref#refs/tags/}"
+			if ! bash "$root/.github/scripts/pack-test.sh" "$local_sha" --release </dev/null; then
+				echo "[pre-push] blocked: pack-test failed for ${remote_ref#refs/tags/}" >&2
+				exit 1
+			fi
+			;;
+	esac
+done
+exit 0
