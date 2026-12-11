@@ -1,12 +1,15 @@
 /* ============================================================
    artifact-reading.css — 본문을 Claude 아티팩트 문서 스타일로
-   활성화: Settings → Appearance → CSS snippets → artifact-reading ON
+   기여: JKKook (PR #14)
+   기본은 꺼져 있다. 켜기: Settings → Appearance → CSS snippets → artifact-reading ON
+   끄면 전부 원래대로 돌아간다. 켜면 테마 색·글꼴·글자 크기가 바뀐다.
    권장: Settings → Editor → "Readable line length" ON
    ============================================================ */
 
-/* 폰트: IBM Plex Sans KR + IBM Plex Mono (데스크톱에서 원격 로드,
-   실패 시 Pretendard/Apple SD Gothic Neo 로 폴백) */
-@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap");
+/* 폰트: IBM Plex Sans KR + IBM Plex Mono 가 기기에 설치돼 있으면 쓰고,
+   없으면 Pretendard / Apple SD Gothic Neo / Malgun Gothic 으로 폴백한다.
+   글꼴을 인터넷에서 받아 오지 않는다 (원본의 Google Fonts @import 는 뺐다 —
+   킷은 기본 상태에서 외부로 요청을 보내지 않는다). 설치: https://github.com/IBM/plex */
 
 /* ── 기본 토큰 ── */
 body {
@@ -254,7 +257,8 @@ body {
 	--line-height-normal: 1.62;
 }
 
-/* ── Better Mermaid 확대 모달: 우측 하단 모서리 드래그로 크기 조절 ── */
+/* ── Better Mermaid 확대 모달: 우측 하단 모서리 드래그로 크기 조절 ──
+   커뮤니티 플러그인 Better Mermaid 를 설치했을 때만 적용된다 (킷에는 동봉하지 않음) */
 .modal:has(> .modal-content.better-mermaid-modal) {
 	resize: both;
 	overflow: hidden;
