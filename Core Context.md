@@ -66,6 +66,16 @@ status: template
 
 > 축은 5~9개 권장. 너무 적으면 모든 수집이 같은 축으로 쏠리고, 너무 많으면 축 자체가 무의미해진다.
 
+> [!tip] 역할이 여럿이면 — 역할 → 쓰임새 2단 (선택)
+> 창업자이면서 회계사이고 강사인 식으로 역할이 여럿이면, 한 줄 목록에 역할과 쓰임새가 뒤섞인다. 이때는 역할을 위에, 그 역할의 쓰임새를 아래에 둔다. `collectionPurpose` 는 `역할 / 쓰임새 — 메모` 로 쓴다.
+>
+> ```markdown
+> 1. **`{역할 A}`** — `{쓰임새 1}` · `{쓰임새 2}`
+> 2. **`{역할 B}`** — `{쓰임새 3}`
+> ```
+>
+> 예: `collectionPurpose: "회계사 / 정산·검토 — 연구비 정산 규정 개정 대비"`
+
 ---
 
 ## 3. What — (옵션) 개인 지식 프레임워크
@@ -103,11 +113,11 @@ LLM 이 정리 과정에서 따라야 할 사용자의 원칙·manifesto. 본인
 
 | Alias | 경로 | 역할 |
 |-------|------|------|
-| `@MS-CLAUDE` | `{PATH_TO_MOTHERSHIP}/CLAUDE.md` | (설명) |
-| `@MS-AGENTS` | `{PATH_TO_MOTHERSHIP}/AGENTS.md` | (설명) |
+| `@MS-CLAUDE` | `{PATH_TO_YOUR_MOTHERSHIP_VAULT}/CLAUDE.md` | (설명) |
+| `@MS-AGENTS` | `{PATH_TO_YOUR_MOTHERSHIP_VAULT}/AGENTS.md` | (설명) |
 | ... | ... | ... |
 
-최신본 읽기: `Read("{PATH_TO_MOTHERSHIP}/{file}")` 또는 `mcp__qmd__query`.
+최신본 읽기: `Read("{PATH_TO_YOUR_MOTHERSHIP_VAULT}/{file}")` 또는 `mcp__qmd__query`.
 
 **Mothership pattern 참고**: [cmds-system-files](https://github.com/johnfkoo951/cmds-system-files) — multiple audience-specific system files (CLAUDE.md, AGENTS.md, CMDS.md, …) + semver changelog.
 
@@ -123,8 +133,8 @@ LLM 이 정리 과정에서 따라야 할 사용자의 원칙·manifesto. 본인
 
 ### Query 시
 
-1. 답변이 §2 7 재활용 축 중 어느 축에 연결되는지 명시.
-2. (mothership 있다면) `→ {your-mothership}:` 참조 포함.
+1. 답변이 §2 재활용 축 중 어느 축에 연결되는지 명시.
+2. (mothership 있다면) `→ {your-mothership-vault-name}:` 참조 포함.
 
 ### Lint 시
 

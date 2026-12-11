@@ -1,14 +1,14 @@
 ---
 description: Search Wiki pages, synthesize a cited answer, optionally save to 30. Queries/, and feed gaps/contradictions back into the Wiki.
 allowed-tools: Read, Write, Edit, Glob, Grep, mcp__qmd__query
-# Antigravity equivalents: view_file, write_to_file, replace_file_content, list_dir, grep_search, run_command
+# Other harnesses: translate tool names with AGENTS.md § Runtime Tool Compatibility Rules.
 ---
 
 # /query — LLM Wiki Query
 
 Answer a question by searching the wiki, synthesizing information, and optionally saving the result.
 
-> **🧭 Prerequisite**: [[Core Context]] once per session. Tailor answers to the user's 7 reuse axes (PhD / 학술 / 강의 / 컨설팅 / CMDS / 에세이 / 제품) — a good answer connects to at least one axis.
+> **🧭 Prerequisite**: [[Core Context]] once per session. Tailor answers to the user's reuse axes ([[Core Context]] §2) — a good answer connects to at least one axis.
 
 ## Input
 

@@ -2,17 +2,13 @@
   "hooks": {
     "PostToolUse": [
       {
-        "matcher": "Write|Edit|MultiEdit",
+        "matcher": "apply_patch|Edit|Write",
         "hooks": [
           {
             "type": "command",
-            "command": "'{PATH_TO_YOUR_LLM_WIKI}/.codex/hooks/validate-raw-source.sh'",
-            "timeout": 5
-          },
-          {
-            "type": "command",
-            "command": "'{PATH_TO_YOUR_LLM_WIKI}/.codex/hooks/qmd-reindex.sh'",
-            "timeout": 5
+            "command": "d=\"$PWD\"; while [ \"$d\" != \"/\" ] && [ ! -d \"$d/.obsidian\" ]; do d=\"$(dirname \"$d\")\"; done; [ -x \"$d/.codex/hooks/post-write.sh\" ] && exec \"$d/.codex/hooks/post-write.sh\"; exit 0",
+            "timeout": 15,
+            "statusMessage": "Validating Wiki writes and queuing qmd reindex"
           }
         ]
       }

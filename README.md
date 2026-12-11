@@ -1,53 +1,61 @@
 # cmds-llm-wiki
 
-> **LLM Wiki 볼트 템플릿** — Karpathy LLM Wiki pattern + 미래의 나에게 보내는 편지 + Claude Code · Codex 듀얼 harness.
+**🇬🇧 English** · [🇰🇷 한국어](./README.ko.md)
+
+> **An LLM Wiki vault template** — the Karpathy LLM Wiki pattern + a "letter to your future self" purpose question + support for several agent harnesses (Claude Code, Codex, Antigravity, Gemini CLI and others).
 >
-> Obsidian 볼트이자 Claude Code / Codex 프로젝트. 외부 소스 (기사·논문·전사) 를 LLM 이 컴파일하여 복리로 성장하는 persistent wiki 로 축적합니다.
+> It is an Obsidian vault and an agent project at the same time. The LLM compiles outside sources (articles, papers, transcripts) into a persistent wiki that grows with every source you add.
 
-**🌐 Live Showcase**: **[llm-wiki.cmdspace.work](https://llm-wiki.cmdspace.work)** — 10 섹션 상세 페이지 (아키텍처 · 11 commands · 미래의 나에게 보내는 편지 · Quick Start)
+**🌐 Live Showcase**: **[llm-wiki.cmdspace.work](https://llm-wiki.cmdspace.work)** — a 10-section page (architecture, 11 commands, the letter to your future self, quick start)
 
-**제작**: Yohan Koo ([@YohanKoo](https://x.com/YohanKoo)) · CMDSPACE 에서 운영 중인 satellite 볼트를 템플릿화
+**Author**: Yohan Koo (CMDSPACE) · [cmdspace.work](https://cmdspace.work) · [@YohanKoo](https://x.com/YohanKoo). A template made from the satellite vault that CMDSPACE runs.
 
----
+**Current version**: v1.14.0 (2026-12-11) · [Changelog](CHANGELOG.md) · [Release ZIP](https://github.com/johnfkoo951/cmds-llm-wiki/releases/latest)
 
-## 무엇인가
-
-- **Karpathy LLM Wiki pattern** 의 실행 가능한 시작 킷
-  - Raw Sources (불변) → Wiki (LLM 관리) → Schema (규칙) 3-layer
-  - Ingest · Query · Lint 3 operations
-  - `index.md` + `log.md` 두 개 핵심 파일
-- **미래의 나에게 보내는 편지** — `/ingest` 시 "왜 수집?" 목적 질문을 강제하여 파편 축적 방지
-- **Claude Code + Codex 듀얼 harness**
-  - 11 slash commands (`/ingest`, `/query`, `/lint`, `/inbox`, `/status`, `/reindex`, `/refresh-context`, `/onboard`, `/capture-tabs`, `/verify`, `/audit`)
-  - 2 PostToolUse hooks (raw source verbatim 검증 + qmd auto-reindex)
-  - **Codex 미러**: `.codex/commands/` (10) + `.agents/skills/` (10) + `AGENTS.md` — 같은 operation 을 Codex·Cursor·Windsurf 등에서도 동일하게 실행
-  - 18 Obsidian Web Clipper JSON 템플릿 (Article / YouTube / Substack / X / arXiv / Stibee 등)
-  - 73개 Obsidian hotkey 바인딩 (`.obsidian/hotkeys.json`) — heading shortcuts, wikilink/callout 삽입, 사이드바 토글 등
-- **Explored 학습 보드** (v1.13.0) — `20. Wiki/24. Maps/Explored 학습 보드.base`. `explored` 메타데이터로 읽은 카드와 안 읽은 카드를 주제 영역(MOC)·유형별로 모아 보고, 체크박스로 바로 읽음 표시. Obsidian 1.9+ Bases
-- **선택적 mothership 볼트 연계** — 별도 PKM 볼트가 있다면 satellite 로 운영 가능
+The schema files (`CLAUDE.md`, `AGENTS.md`), the operation documents and the setup guide are written mostly in Korean. Agents follow them as they are.
 
 ---
 
-## 출처 및 참고
+## What it is
 
-| 원천 | 링크 |
+- **A runnable starter kit for the Karpathy LLM Wiki pattern**
+  - Three layers: Raw Sources (immutable) → Wiki (maintained by the LLM) → Schema (rules)
+  - Three core operations: Ingest, Query, Lint
+  - Two key files: `index.md` and `log.md`
+- **A letter to your future self** — `/ingest` asks "why are you collecting this?" once, so the wiki does not fill up with fragments nobody needs
+- **11 operations on 3 surfaces** — the same operation exists under the same name in three places
+  - Claude Code: 11 slash commands in `.claude/commands/` (`/ingest`, `/query`, `/lint`, `/inbox`, `/status`, `/reindex`, `/refresh-context`, `/onboard`, `/capture-tabs`, `/verify`, `/audit`)
+  - Codex and other harnesses: 11 skills in `.agents/skills/` + 11 adapters in `.codex/commands/` + `AGENTS.md` (a mirror of `CLAUDE.md`)
+  - PostToolUse hook: one coordinator, `post-write.sh`, validates a Raw Source verbatim and then queues qmd reindexing once (3 hook scripts, wired for Claude Code and Codex)
+  - What each harness reads and how you call an operation: see "Use it with your agent" below
+- **Extras**
+  - 18 Obsidian Web Clipper JSON templates (Article, YouTube, Substack, X, arXiv, Stibee and more)
+  - 67 Obsidian hotkey bindings (`.obsidian/hotkeys.json`) — heading shortcuts, wikilink and callout insertion, sidebar toggles
+- **Explored learning board** (v1.13.0) — `20. Wiki/24. Maps/Explored 학습 보드.base`. It groups read and unread cards by topic area (MOC) and by type using the `explored` property, and a checkbox marks a card as read. Needs Obsidian 1.9+ Bases
+- **Optional mothership vault** — if you already keep a separate PKM vault, this kit can run as its satellite
+
+---
+
+## Sources and references
+
+| Source | Link |
 |---|---|
 | **Andrej Karpathy — LLM Wiki Gist** | https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f |
-| **Karpathy X thread** (2026-04-02) | https://x.com/karpathy/status/1... (본 레포 `10. Raw Sources/11. Articles/` 에 예시 포함) |
-| **kepano (Steph Ango, Obsidian CEO)** — contamination mitigation | 에이전트 playground 와 personal vault 분리 개념 |
-| **cmds-system-files** (mothership pattern 자매 레포) | https://github.com/johnfkoo951/cmds-system-files |
+| **Karpathy X thread** (2026-04-02) | https://x.com/karpathy/status/2039805659525644595 (an example copy is in `10. Raw Sources/11. Articles/`) |
+| **kepano (Steph Ango, Obsidian CEO)** — contamination mitigation | The idea of keeping the agent playground apart from the personal vault |
+| **cmds-system-files** (sister repo, mothership pattern) | https://github.com/johnfkoo951/cmds-system-files |
 
-## 관련 레포
+## Related repos
 
-- **[cmds-system-files](https://github.com/johnfkoo951/cmds-system-files)** — CMDS mothership PKM 시스템 (100-900 카테고리 + Connect→Merge→Develop→Share). 본 레포가 optional mothership 으로 연결할 수 있는 사자매 시스템.
+- **[cmds-system-files](https://github.com/johnfkoo951/cmds-system-files)** — the CMDS mothership PKM system (100-900 categories + Connect→Merge→Develop→Share). The sister system this repo can link to as an optional mothership.
 
 ---
 
-## 빠르게 시작하기
+## Quick start
 
-> **깊이있는 셋업 매뉴얼**: `90. Settings/Sharing/Setup Guide.md` — Mode A/B 구분, sed 일괄 치환 명령어, 검증용 grep, FAQ 7개 포함. 아래 5단계로 부족하다면 이 문서를 펼쳐놓고 작업.
+> **Full setup manual**: `90. Settings/Sharing/Setup Guide.md` (Korean) — Mode A/B, the bulk substitution commands, a verification grep, and 8 FAQ entries. Open it when the steps below are not enough.
 
-### 1. 클론
+### 1. Get the kit (clone or ZIP)
 
 ```bash
 cd ~/DEV
@@ -55,165 +63,229 @@ git clone https://github.com/johnfkoo951/cmds-llm-wiki.git my-llm-wiki
 cd my-llm-wiki
 ```
 
-### 1-1. 에이전트 설정 링크 확인
+Without git, download the ZIP from [Releases](https://github.com/johnfkoo951/cmds-llm-wiki/releases/latest) and extract it. After a ZIP download, always run the setup script in step 1-1 once (the `.ps1` on Windows).
 
-에이전트 설정의 정본은 `90. Settings/94. Agent Settings/` 이고, `.claude/` · `.codex/` · `.agents/` 의 하위 폴더는 그 정본을 가리키는 상대경로 symlink 다 (v1.12.0+). git clone 은 macOS·Linux 에서 symlink 를 그대로 받는다. ZIP 으로 받았거나 Windows 라면 링크가 풀려 있을 수 있으니 한 번 실행한다.
+### 1-1. Check the agent settings links
+
+The canonical agent settings live in `90. Settings/94. Agent Settings/`. Five subfolders of `.claude/`, `.codex/` and `.agents/` are relative symlinks that point at them (v1.12.0+). On macOS and Linux, git clone keeps the symlinks. After a ZIP download or on Windows the links may be flattened, so run the script once.
 
 ```bash
-bash "90. Settings/Scripts/setup-agent-links.sh"          # 링크 복구 + 훅 실행권한
-bash "90. Settings/Scripts/setup-agent-links.sh" --check  # 확인만
+bash "90. Settings/Scripts/setup-agent-links.sh"          # repair links + copy machine-local files + make hooks executable
+bash "90. Settings/Scripts/setup-agent-links.sh" --check  # change nothing, only report (exit 1 if something is wrong)
 ```
 
-- **Windows**: `powershell -ExecutionPolicy Bypass -File "90. Settings\Scripts\setup-agent-links.ps1"`. symlink 에는 개발자 모드(설정 → 시스템 → 개발자용) 또는 관리자 권한이 필요하고, 없으면 스크립트가 디렉터리 junction 으로 대신 연결한다. git 으로 받을 때 `git clone -c core.symlinks=true ...` 를 쓰면 링크가 그대로 온다. 훅은 bash 스크립트라 Git Bash 또는 WSL 에서 돌아간다.
-- **여러 기기 + Obsidian Sync**: Sync 는 점폴더(`.obsidian` 제외)를 옮기지 않는다. 정본 폴더만 Sync 로 넘어오므로 새 기기에서 위 스크립트를 한 번 실행한다. 훅 `.sh` 는 Sync 설정의 "기타 파일 유형(other file types)" 을 켜야 넘어온다. 자세한 이유는 `CLAUDE.md` § Agent Settings 정본과 점폴더 링크.
-- **v1.11.x 에서 올라왔다면**: 같은 스크립트가 점폴더 안의 실제 폴더를 정본 위치로 옮기고 링크를 만든다.
+- **What the script does** (v1.14.0): it checks and repairs the 5 links. Four machine-local files have to exist as real files inside the dotfolders (`.claude/settings.json`, `.codex/hooks.json`, `.codex/config.toml`, `.gemini/settings.json`). When one is missing, the script copies it from `90. Settings/94. Agent Settings/local-files/`. It never overwrites an existing file.
+- **Windows**: `powershell -ExecutionPolicy Bypass -File "90. Settings\Scripts\setup-agent-links.ps1"` (add `-Check` to only report). The full procedure is in "Use it with your agent → Windows" below.
+- **Several machines + Obsidian Sync**: Sync does not carry dotfolders (except `.obsidian`). Only the canonical folder arrives, so run the script once on each new machine. Hook `.sh` files arrive only when "other file types" is enabled in the Sync settings. The reasons are in `CLAUDE.md` § Agent Settings 정본과 점폴더 링크.
+- **Coming from v1.11.x**: the same script moves the real folders inside the dotfolders to the canonical location and creates the links.
 
-### 2. Obsidian 볼트로 열기
+### 2. Open it as an Obsidian vault
 
-Obsidian → Open folder as vault → `my-llm-wiki/` 선택.
+Obsidian → Open folder as vault → choose `my-llm-wiki/`.
 
-### 3. placeholder 채우기
+### 3. Fill in the placeholders
 
-아래 placeholder 가 여러 파일에 흩어져 있습니다. 한 번에 바꾸세요:
+These placeholders are spread over several files. Replace them in one pass:
 
-| placeholder | 채울 값 (예시) |
-|---|---|
-| `{your-name}` | `[[홍길동]]` 같은 wikilink 친화 이름 |
-| `{Your Name}` | `Jane Doe` 표시용 이름 |
-| `{PATH_TO_YOUR_LLM_WIKI}` | `/Users/foo/DEV/my-llm-wiki` |
-| `{PATH_TO_YOUR_MOTHERSHIP_VAULT}` | (옵션) 별도 PKM 볼트 경로 |
-| `{your-mothership-vault-name}` | (옵션) mothership 폴더 이름 |
+| placeholder | value (example) | who |
+|---|---|---|
+| `{your-name}` | a wikilink-friendly name such as `Jane Doe` (it goes into YAML as `"[[Jane Doe]]"`) | everyone |
+| `{Your Name}` | display name, `Jane Doe` | everyone |
+| `{PATH_TO_YOUR_LLM_WIKI}` | absolute path of this vault (the output of `pwd`) | everyone |
+| `{your-llm-wiki}` | folder name of this vault (= the Obsidian vault name) | everyone |
+| `{YYYY-MM-DD}` | today's date. Replace it only in `index.md`, `log.md` and `Core Context.md` | everyone |
+| `{PATH_TO_YOUR_MOTHERSHIP_VAULT}`, `{PATH_TO_YOUR_MOTHERSHIP}` | absolute path of your separate PKM vault (both names take the same value) | Mode B |
+| `{your-mothership-vault-name}` | folder name of the mothership vault (not a path) | Mode B |
+| `{PATH_TO_YOUR_ESSAYS}` | folder that holds your own essays. Only `/refresh-context` uses it | optional |
 
-일괄 치환:
+Bulk substitution (this form is for macOS. On Linux write `sed -i` instead of `sed -i ''`):
 ```bash
 cd my-llm-wiki
-LC_ALL=C find . -name "*.md" -o -name "*.sh" -o -name "*.yml" -o -name "*.json" | xargs sed -i '' \
-  -e 's|{your-name}|홍길동|g' \
+LC_ALL=C find . -type f \( -name "*.md" -o -name "*.yml" -o -name "*.json" -o -name "*.sh" \) \
+  -not -path "./.git/*" -not -name "README*.md" -not -name "CHANGELOG.md" -not -name "Setup Guide.md" -not -name "onboard.md" \
+  -exec sed -i '' \
+  -e 's|{your-name}|Jane Doe|g' \
   -e 's|{Your Name}|Jane Doe|g' \
-  -e 's|{PATH_TO_YOUR_LLM_WIKI}|/Users/foo/DEV/my-llm-wiki|g'
+  -e "s|{PATH_TO_YOUR_LLM_WIKI}|$PWD|g" \
+  -e "s|{your-llm-wiki}|$(basename "$PWD")|g" {} +
+
+# (README*.md, CHANGELOG.md, Setup Guide.md and onboard.md describe the placeholder names, so they are left as they are)
+
+# The date is replaced in three files only (the same token in commands, templates and the schema is a format notation)
+LC_ALL=C sed -i '' -e "s|{YYYY-MM-DD}|$(date +%Y-%m-%d)|g" index.md log.md "Core Context.md"
 ```
 
-### 4. Core Context 채우기
+For Mode B (with a mothership vault), replace `{PATH_TO_YOUR_MOTHERSHIP_VAULT}`, `{PATH_TO_YOUR_MOTHERSHIP}` and `{your-mothership-vault-name}` with the same `find … -exec sed -i '' … {} +` form. The full command is in `Setup Guide.md` Step 4. In Claude Code, `/onboard` runs the same substitution as an interview.
 
-`Core Context.md` 에서:
-- §1 정체성 (이름·역할·전문 분야·연속성 선언)
-- §2 재활용 축 5~9개 (당신의 지식은 어디에 쓰일 것인가)
-- §3~§5 는 선택
+### 4. Fill in Core Context
 
-### 5. qmd (선택, 권장) — 로컬 검색 엔진
+In `Core Context.md`:
+- §1 Identity (name, role, field, a continuity statement)
+- §2 Five to nine reuse axes (where will your knowledge be used?)
+- §3 to §5 are optional
+
+### 5. qmd (optional, recommended) — local search engine
 
 ```bash
-# 설치 (brew 필요)
-brew install qmd-search/qmd/qmd
+# Install (needs npm from Node.js) — https://github.com/tobi/qmd
+npm install -g @tobilu/qmd
 
-# 설정 파일 복사
+# Copy the config file (the path is already filled in if you did step 3 first)
+mkdir -p ~/.config/qmd
 cp "90. Settings/qmd-config-template.yml" ~/.config/qmd/index.yml
-# ~/.config/qmd/index.yml 의 {PATH_TO_YOUR_LLM_WIKI} 를 실제 경로로 수정
+grep "{PATH_TO" ~/.config/qmd/index.yml   # no output means it is fine
 
-# 인덱싱
+# (optional) a multilingual embedding model, useful for Korean
 export QMD_EMBED_MODEL="hf:Qwen/Qwen3-Embedding-0.6B-GGUF/Qwen3-Embedding-0.6B-Q8_0.gguf"
+
+# Index
 qmd update && qmd embed
 ```
 
-### 6. Obsidian Web Clipper (선택)
+The kit works without qmd. When qmd is not installed, only the reindex step of the hook is skipped, quietly.
 
-`90. Settings/Sharing/clipper-*.json` 18개 중 원하는 사이트 템플릿을 Web Clipper Settings → Templates → Import 에서 불러오기.
+### 6. Obsidian Web Clipper (optional)
 
-### 7. Claude Code 실행
+Pick the site templates you want from the 18 files in `90. Settings/Sharing/clipper-*.json` and import them in Web Clipper Settings → Templates → Import.
+
+### 7. Run your agent
 
 ```bash
 cd my-llm-wiki
-claude
+claude        # Claude Code. For Codex run codex; for other harnesses see the next section
 ```
 
-첫 명령어 추천 순서:
-1. `/status` — 현재 볼트 상태 확인
-2. `/ingest <URL>` — 관심 기사 하나 ingest (목적 질문에 답해보기)
-3. `/query <질문>` — 쌓인 wiki 로 첫 질의
-4. `/lint` — 건강도 체크
+Suggested first commands (Claude Code form. In Codex call them as `$status`, `$ingest`):
+1. `/onboard` — fill the placeholders and Core Context through an interview (skip it if you did steps 3 and 4 by hand)
+2. `/status` — check the state of the vault
+3. `/ingest <URL>` — ingest one article you care about (answer the purpose question)
+4. `/query <question>` — ask the wiki your first question
+5. `/lint` — health check
 
 ---
 
-## 구조
+## Use it with your agent
+
+The 11 operations (audit, capture-tabs, inbox, ingest, lint, onboard, query, refresh-context, reindex, status, verify) follow the same documents in every harness. What differs per harness is what gets loaded automatically and how you call an operation.
+
+| Harness | Loaded automatically | How to call an operation | Do once |
+|---|---|---|---|
+| **Claude Code** | `CLAUDE.md` (when it exists, `AGENTS.md` is not read), `.claude/commands/*.md`, the hook in `.claude/settings.json` | Slash commands such as `/ingest`, `/query <question>` | Nothing besides the setup script |
+| **Codex** | `AGENTS.md`, `.agents/skills/<name>/SKILL.md`. `.codex/config.toml` and `.codex/hooks.json` apply only after you trust the project | `$ingest`, `$status`, or natural language. There are no user-defined `/name` commands, and `/status` is a Codex built-in | Trust the project (interactive Codex asks when it first opens the folder; non-interactive: `codex exec --trust` once). Then review and trust the hook in `/hooks` |
+| **Antigravity** (IDE, agy CLI) | Root `AGENTS.md` (up to 24,000 bytes per file), `.agents/skills` | `/ingest` or natural language | Nothing. See "Long AGENTS.md" below |
+| **Gemini CLI** | `AGENTS.md`, through `context.fileName` in `.gemini/settings.json`. `.agents/skills` after you trust the folder | Name the operation in natural language (for example "ingest the inbox") | Trust the folder |
+| **Cursor, Windsurf, OpenCode, GitHub Copilot** | Root `AGENTS.md`, `.agents/skills` | Name the operation in natural language. The Cursor editor, Windsurf and Copilot in VS Code also list skills under `/` | Nothing |
+
+- **Long AGENTS.md**: `AGENTS.md` is about 65 KB. Codex reads only the first 32 KiB until the project is trusted and `.codex/config.toml` (`project_doc_max_bytes = 131072`) applies. Antigravity reads up to 24,000 bytes. For that reason `AGENTS.md` starts with a self-check: if its last section is not in context, read the file from disk to the end before creating or editing pages.
+- **Codex and ZIP downloads**: trust is saved for a folder without `.git` too (verified with Codex CLI 0.172). `git init` is not needed. The Codex notes are in `.codex/README.md`.
+- **Hooks**: hooks are wired only for Claude Code (`.claude/settings.json`) and Codex (`.codex/hooks.json`). In other harnesses, run `qmd update` by hand or call the `reindex` operation after writing, and check the `## Original Content` section of a Raw Source yourself. The operations work without hooks.
+- **Skill folder**: Claude Code does not read `.agents/skills`; it uses `.claude/commands`. Both point at the same operations.
+- **Symlinked skill folder**: `.agents/skills` is a symlink in this kit. Codex follows it (verified). For Antigravity, Cursor, Windsurf, OpenCode and Copilot this was not verified: if the skills do not show up, name the operation and have the agent read `.codex/commands/<operation>.md`.
+
+### Windows
+
+1. Extracting the ZIP, or cloning with `core.symlinks=false`, turns the 5 folder links in the dotfolders into small text files that hold a path. In that state commands, skills and hooks are not visible.
+2. Run the setup script once in PowerShell (verified on Windows PowerShell 5.1; written to run on PowerShell 7 as well).
+
+	```powershell
+	powershell -ExecutionPolicy Bypass -File "90. Settings\Scripts\setup-agent-links.ps1"
+	powershell -ExecutionPolicy Bypass -File "90. Settings\Scripts\setup-agent-links.ps1" -Check
+	```
+
+3. The script first tries a relative symlink (needs Developer Mode or an elevated shell) and falls back to a directory junction. A junction stores an absolute path, so run the script again after you move the vault folder. Claude Code recognizes commands inside a junction folder (verified on Windows 11 with Claude Code 2.1.323).
+4. In a git work tree the script sets `git update-index --skip-worktree` on the changed link paths, so git does not report the junctions as deletions.
+5. Hooks are bash scripts. They need a bash on `PATH` (Git Bash or WSL). Without bash, work without hooks and reindex by hand.
+
+---
+
+## Structure
 
 ```
 cmds-llm-wiki/
-├── CLAUDE.md                    # Schema (Claude Code) — LLM 행동 규칙
-├── AGENTS.md                    # Schema (Codex/Cursor/Windsurf) — CLAUDE.md 미러
-├── Core Context.md              # 사용자 맥락 (채워서 사용)
-├── index.md                     # 마스터 인덱스
-├── log.md                       # 변경 이력 (append-only)
-├── README.md                    # 이 파일
-├── CHANGELOG.md                 # 템플릿 버전 이력
-├── LLM-Wiki-Starter-Kit.md      # 간이 공유용 킷
+├── CLAUDE.md                    # Schema (Claude Code) — rules for the LLM
+├── AGENTS.md                    # Schema (Codex and other harnesses) — mirror of CLAUDE.md
+├── Core Context.md              # Your context (fill it in)
+├── index.md                     # Master index
+├── log.md                       # Change log (append-only)
+├── README.md                    # This file
+├── README.ko.md                 # Korean README
+├── CHANGELOG.md                 # Template version history
+├── LLM-Wiki-Starter-Kit.md      # Short kit note for sharing
 ├── .claude/
-│   ├── commands/  → symlink     # 11 slash commands (정본: 90. Settings/94. Agent Settings/claude/commands)
-│   ├── hooks/     → symlink     # 2 PostToolUse hooks (정본: …/claude/hooks)
-│   └── settings.json            # 머신 전용 실제 파일
-├── .codex/                      # Codex harness (Claude 미러)
-│   ├── commands/  → symlink     # 10 commands, onboard 제외 (정본: …/codex/commands)
-│   ├── hooks/     → symlink     # 2 hooks (정본: …/codex/hooks)
-│   └── hooks.json               # 머신 전용 실제 파일
+│   ├── commands/  → symlink     # 11 slash commands (canonical: 90. Settings/94. Agent Settings/claude/commands)
+│   ├── hooks/     → symlink     # 3 hook scripts (canonical: …/claude/hooks)
+│   └── settings.json            # Machine-local real file (PostToolUse hook wiring)
+├── .codex/                      # Codex harness
+│   ├── commands/  → symlink     # 11 adapters (canonical: …/codex/commands)
+│   ├── hooks/     → symlink     # 3 hook scripts (canonical: …/codex/hooks)
+│   ├── hooks.json               # Machine-local real file (PostToolUse hook wiring)
+│   ├── config.toml              # Machine-local real file (project_doc_max_bytes)
+│   └── README.md                # Codex runtime notes
 ├── .agents/
-│   └── skills/    → symlink     # 10 Codex reusable operation skills (정본: …/agents/skills)
+│   └── skills/    → symlink     # 11 operation skills (canonical: …/agents/skills)
+├── .gemini/
+│   └── settings.json            # Machine-local real file (lets Gemini CLI read AGENTS.md)
 ├── .obsidian/
-│   └── hotkeys.json             # 73개 Obsidian hotkey 바인딩 (선택 — 마음에 안 들면 삭제)
-├── 00. Inbox/                   # Web Clipper 수신 (02~05 서브폴더)
-├── 10. Raw Sources/             # 불변 원본 (11~15 서브폴더)
-│   └── 11. Articles/            # Karpathy 예시 2개 포함
-├── 20. Wiki/                    # LLM 관리 위키
-│   ├── 21. Concepts/            # 예시 (LLM Wiki Pattern 등)
-│   ├── 22. Entities/            # 예시 (Karpathy, Bush, Memex)
-│   ├── 23. Guides/              # 예시 가이드
-│   ├── 24. Maps/                # 예시 MOC
-│   ├── 25. Questions/           # Research Question 카드 (빈 폴더, RQ-{slug}.md)
-│   └── 26. Personas/            # 실존 인물 페르소나 카드 (빈 폴더, Persona-{Entity}.md, v6.3)
-├── 30. Queries/                 # 합성된 질의 결과 + synthesis (빈 폴더, /query 결과로 채워짐)
-├── 40. Paper Analyses/          # 논문 12단 분석 — {citekey}/ 폴더에 허브 S00 + 지식 원자 (v1.10.0+)
-├── 80. References/Attachments/  # 모든 이미지 일원화
+│   └── hotkeys.json             # 67 Obsidian hotkey bindings (optional — delete it if you do not like them)
+├── 00. Inbox/                   # Web Clipper landing zone (subfolders 01~05)
+├── 10. Raw Sources/             # Immutable originals (subfolders 11~16)
+│   └── 11. Articles/            # Includes 2 Karpathy examples
+├── 20. Wiki/                    # Wiki maintained by the LLM
+│   ├── 21. Concepts/            # Examples (LLM Wiki Pattern and more)
+│   ├── 22. Entities/            # Examples (Karpathy, Bush, Memex)
+│   ├── 23. Guides/              # Example guides
+│   ├── 24. Maps/                # Example MOCs
+│   ├── 25. Questions/           # Research Question cards (empty folder, RQ-{slug}.md)
+│   └── 26. Personas/            # Persona cards of real people (empty folder, Persona-{Entity}.md, v6.3)
+├── 30. Queries/                 # Synthesized query results + synthesis (empty folder, filled by /query)
+├── 40. Paper Analyses/          # 12-step paper analysis — hub S00 + knowledge atoms in a {citekey}/ folder (v1.10.0+)
+├── 80. References/Attachments/  # All images in one place
 └── 90. Settings/
-    ├── Templates/               # Obsidian 노트 템플릿 (11종) + 12-Step Analysis Schemes
+    ├── Templates/               # Obsidian note templates (12) + 12-Step Analysis Schemes
     ├── Sharing/                 # 18 Web Clipper JSON + Setup Guide + Paper Ingest Guide + CLAUDE-Template
-    ├── 94. Agent Settings/      # 에이전트 설정 정본 (claude/ · codex/ · agents/) — 점폴더가 symlink 로 가리킴
-    ├── Scripts/                 # p7_verify.py (Paper Mode 검증) · setup-agent-links.sh/.ps1 (점폴더 링크 복구)
-    └── qmd-config-template.yml  # 로컬 검색 엔진 설정
+    ├── Skills/                  # paper-ingest.md (Paper Ingest Mode resource)
+    ├── 94. Agent Settings/      # Canonical agent settings (claude/ · codex/ · agents/) + local-files/ (4 canonical machine-local files)
+    ├── Scripts/                 # setup-agent-links.sh/.ps1 · p7_verify.py · recent-log.py · render-persona.rb · validate-cross-vault-links.rb
+    └── qmd-config-template.yml  # Local search engine config
 ```
 
 ---
 
-## 핵심 규약
+## Core conventions
 
-- **YAML 2 SPACES / Body TAB** (혼용 금지)
-- **Wikilink in YAML quoted**: `"[[link]]"`
-- **Mermaid 라벨 큰따옴표**: `A["label"]`
-- **필수 7 프로퍼티**: `type`, `aliases`, `description` (English, LLM hint), `author`, `date created`, `date modified`, `tags`
-- **ISO 8601 날짜**: `YYYY-MM-DD`
-- **새 YAML 키는 camelCase**: `collectionPurpose`, `mainVaultRelated`, `mainVaultCmds`, `reusableFor`
+- **YAML 2 SPACES / Body TAB** (never mixed)
+- **Wikilinks in YAML are quoted**: `"[[link]]"`
+- **Mermaid labels in double quotes**: `A["label"]`
+- **7 required properties**: `type`, `aliases`, `description` (English, a hint for the LLM), `author`, `date created`, `date modified`, `tags`
+- **ISO 8601 dates**: `YYYY-MM-DD`
+- **New YAML keys in camelCase**: `collectionPurpose`, `mainVaultRelated`, `mainVaultCmds`, `reusableFor`
 
-자세한 내용은 `CLAUDE.md` 참조.
+Details are in `CLAUDE.md`.
 
 ---
 
-## 예시 컨텐츠 안내
+## About the example content
 
-`10. Raw Sources/` 와 `20. Wiki/` 에 Karpathy 의 LLM Wiki 원문을 ingest 한 결과 일부가 예시로 들어있습니다. 이는 **패턴이 어떻게 동작하는지 보여주기 위한** 샘플입니다:
+`10. Raw Sources/` and `20. Wiki/` hold part of the result of ingesting Karpathy's LLM Wiki text. They are samples that **show how the pattern works**:
 
 - `10. Raw Sources/11. Articles/2026-04-12-Karpathy-LLM-Wiki.md`
 - `10. Raw Sources/11. Articles/2026-04-02-Karpathy-LLM-Knowledge-Bases-X-Thread.md`
-- `20. Wiki/` — 개념·엔티티·MOC 약 16개 (정확한 수는 `/lint` 가 재집계)
+- `20. Wiki/` — about 16 concept, entity, guide and MOC pages (`/lint` recounts the exact number)
 
-예시 wiki 페이지 일부에는 **orphan wikilinks** (존재하지 않는 페이지로의 링크) 가 포함되어 있습니다. 이는 의도된 것으로, `/ingest` 를 반복하면서 자연스럽게 채워지는 wiki 의 성장 방식을 보여줍니다.
+Some example wiki pages contain **orphan wikilinks** (links to pages that do not exist yet). This is intended. It shows how a wiki fills in as you repeat `/ingest`.
 
-완전히 빈 상태에서 시작하려면 `10. Raw Sources/11. Articles/*.md` 와 `20. Wiki/**/*.md` 를 삭제하세요.
+To start from an empty vault, delete `10. Raw Sources/11. Articles/*.md` and `20. Wiki/**/*.md`.
 
 ---
 
-## 라이선스 & 기여
+## License and contributing
 
-- 본 레포는 **템플릿** 입니다. 자유롭게 fork·복제하여 본인 볼트로 사용하세요.
-- 개선 PR 환영. 단 `Core Context.md`, `index.md`, `log.md` 같은 템플릿 파일은 placeholder 유지.
+- This repo is a **template**. Fork or copy it freely and use it as your own vault.
+- Pull requests with improvements are welcome. Keep the placeholders in template files such as `Core Context.md`, `index.md` and `log.md`.
 
-제작: [@YohanKoo](https://x.com/YohanKoo) · [CMDSPACE](https://litt.ly/cmds)
-- Karpathy 의 LLM Wiki pattern
-- kepano 의 contamination mitigation 개념
-- cmds-system-files (자매 mothership pattern)
+Author: Yohan Koo (CMDSPACE) · [cmdspace.work](https://cmdspace.work) · [@YohanKoo](https://x.com/YohanKoo)
+
+Built on:
+- Karpathy's LLM Wiki pattern
+- kepano's contamination mitigation idea
+- cmds-system-files (sister repo, mothership pattern)

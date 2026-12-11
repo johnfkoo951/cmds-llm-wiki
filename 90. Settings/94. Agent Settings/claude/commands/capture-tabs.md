@@ -1,7 +1,7 @@
 ---
 description: Capture a Chrome research tab group or AI-chat research session into LLM Wiki Inbox markdown, then optionally route it through /inbox or /ingest.
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash
-# Antigravity equivalents: view_file, write_to_file, replace_file_content, list_dir, grep_search, run_command
+# Other harnesses: translate tool names with AGENTS.md § Runtime Tool Compatibility Rules.
 ---
 
 # /capture-tabs — Claude AI Research Capture
@@ -50,7 +50,7 @@ Resolve these fields from the user's prompt or the visible browser session:
 - `platforms`: ChatGPT, Gemini, Grok, Claude, Perplexity, and any source sites
 - `captureMode`: `transcript`, `manifest-only`, `curated-excerpts`, or `mixed`
 - `nextStep`: `inbox-only`, `run-inbox`, or `ingest-now`
-- `collectionPurpose`: one of the 7 reuse axes, if already known
+- `collectionPurpose`: one of the reuse axes in [[Core Context]] §2, if already known
 
 If the topic or target tab group is ambiguous, ask one concise question before operating Chrome.
 

@@ -303,16 +303,6 @@
       "key": "P"
     }
   ],
-  "templater-obsidian:90. Settings/91. Templates/Template_80. AI Summary.md": [
-    {
-      "modifiers": [
-        "Alt",
-        "Ctrl",
-        "Mod"
-      ],
-      "key": "G"
-    }
-  ],
   "workspace:move-to-new-window": [
     {
       "modifiers": [
@@ -330,46 +320,6 @@
         "Mod"
       ],
       "key": "T"
-    }
-  ],
-  "templater-obsidian:90. Settings/91. Templates/Template_81. Gemini 3-line Summary.md": [
-    {
-      "modifiers": [
-        "Alt",
-        "Ctrl",
-        "Mod"
-      ],
-      "key": "Numpad1"
-    }
-  ],
-  "templater-obsidian:90. Settings/91. Templates/Template_80. Gemini Full Summary.md": [
-    {
-      "modifiers": [
-        "Alt",
-        "Ctrl",
-        "Mod"
-      ],
-      "key": "Numpad2"
-    }
-  ],
-  "templater-obsidian:90. Settings/91. Templates/Templates (Gen AI)/Template_AI_CMDS HQ Connect.md": [
-    {
-      "modifiers": [
-        "Alt",
-        "Ctrl",
-        "Mod"
-      ],
-      "key": "Numpad3"
-    }
-  ],
-  "templater-obsidian:90. Settings/91. Templates/Templates (Gen AI)/Template_Gemini&ChatGPT&Claude-놈놈놈(20250126-박준).md": [
-    {
-      "modifiers": [
-        "Alt",
-        "Ctrl",
-        "Mod"
-      ],
-      "key": "Numpad4"
     }
   ],
   "quickadd:choice:02aabd25-ab21-4f91-af4e-5c42aef9c218": [
@@ -497,16 +447,6 @@
         "Mod"
       ],
       "key": "Z"
-    }
-  ],
-  "templater-obsidian:90. Settings/91. Templates/template_핵심개념정리.md": [
-    {
-      "modifiers": [
-        "Alt",
-        "Ctrl",
-        "Mod"
-      ],
-      "key": "8"
     }
   ],
   "extract-highlights-plugin:shortcut-extract-highlights": [

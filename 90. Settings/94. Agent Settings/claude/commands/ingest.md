@@ -1,14 +1,14 @@
 ---
 description: Ingest a source (URL/file/text) into Raw Sources + compile 10~15 Wiki pages, with mandatory user-purpose gate and mothership cross-linking.
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash, WebFetch, mcp__qmd__query
-# Antigravity equivalents: view_file, write_to_file, replace_file_content, list_dir, grep_search, run_command, read_url_content
+# Other harnesses: translate tool names with AGENTS.md § Runtime Tool Compatibility Rules.
 ---
 
 # /ingest — LLM Wiki Ingest
 
 Ingest source material into the LLM Wiki. Follow CLAUDE.md rules strictly (YAML: 2 spaces, Body: TAB, wikilinks in YAML: quoted).
 
-> **🧭 Prerequisite**: Read [[Core Context]] first (once per session). It establishes the user's 7 reuse axes and philosophy — ingest quality depends on it.
+> **🧭 Prerequisite**: Read [[Core Context]] first (once per session). It establishes the user's reuse axes ([[Core Context]] §2) and philosophy — ingest quality depends on it.
 
 ## Input
 
@@ -241,16 +241,22 @@ For each extracted topic/entity/guide, either **update** an existing page or **c
 
 **Concepts** (`20. Wiki/21. Concepts/`):
 - Abstract ideas, techniques, methodologies, patterns
-- Include: Overview, Details, Related links, Sources, Open Questions
+- Include: Overview, content sections named for what they hold (not a single `## Details`), Related links, Sources as footnotes, Open Questions (when any)
 - `confidence`: high (well-sourced) / medium (partial) / low (speculative)
 
 **Entities** (`20. Wiki/22. Entities/`):
 - People, organizations, products, models, tools
-- Include: Overview, Details, key contributions/features, Related
+- Include: Overview, content sections named for what they hold (e.g. 연혁 · 주요 기능 · 대회와 결과), Related, Sources as footnotes
 
 **Guides** (`20. Wiki/23. Guides/`):
 - How-to content, practical tutorials, tooling guides
 - Include: step-by-step instructions, prerequisites, tips
+
+**Page body** (all three types; see CLAUDE.md Layer 2 rules):
+- Fixed headings are only `Key Insight` callout → `## Overview` at the top and `## Related` → `## Sources` → `## Open Questions` at the bottom. Name the middle sections for their content; a short page may have one.
+- Cite with footnotes: `[^key]` at the end of the sentence, `[^key]: source` under `## Sources`. Every marker needs a definition and every definition a marker. Do not write provenance inline in body prose.
+- Omit `## Sources` when the page has no footnotes, and `## Open Questions` when there are none.
+- `/lint` runs `90. Settings/Scripts/check-wiki-pages.py` to check this.
 
 **When updating existing pages**:
 - Add new information under relevant sections
@@ -531,7 +537,7 @@ Keys introduced by this mode (camelCase per schema conventions):
 
 ### Hook Interaction
 
-The `validate-raw-source.sh` PostToolUse hook enforces `## Original Content` presence. Book stubs **satisfy this by design** (placeholder block is non-empty). If the hook is upgraded to also check body substantiveness, it should exempt `status: stub`. Document this expectation here so future hook edits stay aware.
+The PostToolUse hook `post-write.sh` runs `validate-raw-source.sh` on every touched Raw Source. It enforces two checks: Check 1 — the `## Original Content` heading is present; Check 2 — the body is substantive (20+ non-empty lines or 2000+ characters, counted to EOF or a trailing `## Metadata` section). Book stubs pass because **`status: stub` is exempt from Check 2 only**; Check 1 still applies, so every stub keeps the heading. Keep this exemption when editing the hook.
 
 ### Visual Pattern
 

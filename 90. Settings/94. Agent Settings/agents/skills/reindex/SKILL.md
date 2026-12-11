@@ -9,6 +9,8 @@ Use this skill when the user asks to run `reindex`, `/reindex`, or rebuild qmd i
 
 ## Command Template
 
+Codex adapter: `.codex/commands/reindex.md`. Other harnesses that discover this skill (Antigravity, Gemini CLI, Cursor, and others) follow the same steps and translate tool names with the Runtime Tool Compatibility Rules in `AGENTS.md`.
+
 # /reindex — qmd 인덱스 재구축
 
 qmd 인덱스를 수동으로 재구축합니다. 보통은 PostToolUse hook이 자동으로 처리하지만, 다음 경우에 수동 실행이 필요합니다:
@@ -54,6 +56,6 @@ Inbox는 스코프 제외 (아직 ingest 전 staging).
 
 ## Related
 
-- Auto-reindex hook: `.codex/hooks/qmd-reindex.sh` (PostToolUse, debounced 8초)
+- Auto-reindex hook: `.codex/hooks/post-write.sh` → `.codex/hooks/qmd-reindex.sh` (PostToolUse, 검증 먼저, debounced 8초). Codex 는 프로젝트를 신뢰하고 `/hooks` 에서 훅을 검토한 뒤에만 동작한다.
 - Config: `~/.config/qmd/index.yml` (template: `90. Settings/qmd-config-template.yml`)
 - Guide: → qmd README — https://github.com/tobi/qmd

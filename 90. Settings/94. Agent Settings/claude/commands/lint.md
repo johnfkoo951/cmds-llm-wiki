@@ -1,7 +1,7 @@
 ---
 description: Run comprehensive wiki health check — orphans, broken links, contradictions, stale pages, index sync, MOC coverage, v2/v4/v5 frontmatter coverage, Core Context freshness, and cross-vault link integrity (mainVaultRelated/mainVaultCmds).
 allowed-tools: Read, Edit, Glob, Grep, Bash, mcp__qmd__query
-# Antigravity equivalents: view_file, write_to_file, replace_file_content, list_dir, grep_search, run_command
+# Other harnesses: translate tool names with AGENTS.md § Runtime Tool Compatibility Rules.
 ---
 
 # /lint — LLM Wiki Lint / Health Check
@@ -15,7 +15,7 @@ Run a comprehensive health check on the LLM Wiki. Follow CLAUDE.md rules strictl
 ### Step 1: Inventory
 
 Read `index.md` to get the current wiki catalog. Then scan actual files:
-- Glob `20. Wiki/**/*.md` for all wiki pages (in 21-24 subfolders)
+- Glob `20. Wiki/**/*.md` for all wiki pages (in 21-26 subfolders)
 - Glob `10. Raw Sources/**/*.md` for all raw sources (in 11-16 subfolders)
 - Compare index.md entries with actual files
 
@@ -85,6 +85,19 @@ Check the 미래의 나에게 보내는 편지 fields introduced with [[Core Con
 Read `Core Context.md` frontmatter `snapshot_date`. If §5 has mothership system files registered, compare `snapshot_date` with max `date modified` of those registered files.
 
 If mothership files changed AFTER `snapshot_date` (or `snapshot_date` > 30 days old): suggest running `/refresh-context`.
+
+### Step 9b: Page Body Format
+
+Run the read-only checker over `20. Wiki/` (`type: wiki-page` only):
+
+```bash
+python3 "90. Settings/Scripts/check-wiki-pages.py" .          # errors + warnings
+python3 "90. Settings/Scripts/check-wiki-pages.py" . --quiet  # errors only
+```
+
+- **Errors** (exit 1): `## Overview` or `## Related` missing; fixed sections out of order (Overview < Related < Sources < Open Questions); a `[^key]` footnote with no definition or a definition never cited; a definition outside `## Sources`.
+- **Warnings**: no Key Insight callout; `## Details` as the only middle section (rename for content); empty `## Sources`.
+- Report counts and the first 10 findings. Fix errors in place; list warnings as recommendations, never bulk-rename sections without the user's ok.
 
 ### Step 10: Cross-Vault Link Check (mothership only)
 
@@ -191,5 +204,6 @@ Report in this format:
 8. **v4 Quality Coverage**: `explored` / Bias Check coverage %
 9. **v5 Verification Coverage**: `claimType` / `evidenceScope` / `verificationStatus` coverage %
 10. **Core Context**: snapshot age + mothership drift
+10b. **Page Body Format**: `check-wiki-pages.py` error/warning counts + first 10 findings
 11. **Cross-Vault Integrity**: broken `mainVaultRelated` URLs (count + sample), broken `mainVaultCmds` categories (count + sample), suggested fixes per broken link (mothership only)
 12. **Recommendations**: suggested improvements (top 10 actions)

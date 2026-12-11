@@ -2,9 +2,9 @@
 
 | 항목 | 내용 |
 |------|------|
-| 대상 | `cmds-llm-wiki` v1.10.0+ |
-| 작성 | 2026-06-27 · 갱신 2026-07-23 |
-| 전제 | macOS · Obsidian 1.5+ · Claude Code (또는 Codex) · Git |
+| 대상 | `cmds-llm-wiki` v1.14.0 |
+| 작성 | 2026-06-27 · 갱신 2026-12-05 |
+| 전제 | macOS (Linux·Windows 는 본문의 주석 참고) · Obsidian 1.5+ · Claude Code 또는 Codex 등 에이전트 하네스 · Git (선택) |
 
 ---
 
@@ -16,9 +16,9 @@ Karpathy LLM Wiki 패턴을 그대로 실행 가능한 형태로 옮긴 **Obsidi
 
 **1. Obsidian 볼트 골격** — `00. Inbox`, `10. Raw Sources`, `20. Wiki`, `30. Queries`, `40. Paper Analyses`, `80. References`, `90. Settings` 7 폴더 + `index.md` / `log.md`.
 
-**2. Claude Code + Codex 듀얼 harness** — `.claude/commands/` 의 11 슬래시 명령어 (`/ingest`, `/query`, `/lint`, `/inbox`, `/status`, `/reindex`, `/refresh-context`, `/onboard`, `/capture-tabs`, `/verify`, `/audit`) + `.claude/hooks/` 의 PostToolUse 훅 2개 (raw source verbatim 검증 + qmd 자동 재인덱스) + `.claude/settings.json`. Codex 사용자는 `.codex/commands/` (10, onboard 제외) + `.agents/skills/` (10) + `AGENTS.md` 미러를 그대로 사용.
+**2. 에이전트 harness (작업 11개 × 3표면)** — `.claude/commands/` 의 11 슬래시 명령어 (`/ingest`, `/query`, `/lint`, `/inbox`, `/status`, `/reindex`, `/refresh-context`, `/onboard`, `/capture-tabs`, `/verify`, `/audit`) + `.claude/hooks/` 의 훅 스크립트 3개 (조정자 `post-write.sh` 가 raw source verbatim 검증 `validate-raw-source.sh` 뒤 qmd 재색인 `qmd-reindex.sh` 를 한 번 큐에 넣는다) + `.claude/settings.json`. Codex 와 그 밖의 하네스는 `.agents/skills/` (11) + `.codex/commands/` (adapter 11) + `AGENTS.md` 미러를 쓴다. Codex 설정은 `.codex/hooks.json`·`.codex/config.toml`, Gemini CLI 설정은 `.gemini/settings.json`.
 
-**3. 사용자 맥락 템플릿** — `CLAUDE.md` (스키마), `Core Context.md` (사용자 정체성·재활용 축·철학 placeholder 노트), `90. Settings/Templates/` (노트 템플릿 11종 — raw source · wiki page · query result · MOC · AI research capture · research question · synthesis · paper hub · paper analysis note · atomization SPEC · scale page — + 12-Step Analysis Schemes 스킴 문서), `90. Settings/Sharing/clipper-*.json` 18 개 (Obsidian Web Clipper 사이트별 템플릿).
+**3. 사용자 맥락 템플릿** — `CLAUDE.md` (스키마), `Core Context.md` (사용자 정체성·재활용 축·철학 placeholder 노트), `90. Settings/Templates/` (노트 템플릿 12종 — raw source · wiki page · query result · MOC · AI research capture · research question · synthesis · persona · paper hub · paper analysis note · atomization SPEC · scale page — + 12-Step Analysis Schemes 스킴 문서), `90. Settings/Sharing/clipper-*.json` 18 개 (Obsidian Web Clipper 사이트별 템플릿).
 
 ---
 
@@ -76,17 +76,22 @@ git commit -m "init: my llm wiki from cmds-llm-wiki template"
 
 업스트림 템플릿 업데이트를 추적하고 싶다면 `git remote add upstream https://github.com/johnfkoo951/cmds-llm-wiki.git` 추가하고 가끔 `git fetch upstream` 으로 변경사항 확인.
 
+ZIP 으로 받았다면 `.git` 폴더가 없으니 `rm -rf .git` 은 건너뛴다. git 은 선택이다. Codex 의 프로젝트 신뢰에도 `git init` 은 필요 없다 (Step 8-1).
+
 ### Step 2.5 — 에이전트 설정 링크 만들기 (v1.12.0+)
 
-에이전트 설정의 정본은 `90. Settings/94. Agent Settings/{claude,codex,agents}/` 이고, `.claude/commands` · `.claude/hooks` · `.codex/commands` · `.codex/hooks` · `.agents/skills` 는 그 정본을 가리키는 상대경로 symlink 다. 머신 전용 파일(`.claude/settings.json`, `.claude/settings.local.json`, `.codex/hooks.json`)은 점폴더 안의 실제 파일로 둔다.
+에이전트 설정의 정본은 `90. Settings/94. Agent Settings/{claude,codex,agents}/` 이고, `.claude/commands` · `.claude/hooks` · `.codex/commands` · `.codex/hooks` · `.agents/skills` 는 그 정본을 가리키는 상대경로 symlink 다. 기기 로컬 파일(`.claude/settings.json`, `.codex/hooks.json`, `.codex/config.toml`, `.gemini/settings.json`)은 점폴더 안의 실제 파일로 두고, 원본은 `90. Settings/94. Agent Settings/local-files/` 에 있다. `.claude/settings.local.json` 은 gitignore 대상인 개인 파일이다.
 
 ```bash
 cd ~/DEV/my-llm-wiki
-bash "90. Settings/Scripts/setup-agent-links.sh"   # 링크가 이미 맞으면 ok 만 출력
+bash "90. Settings/Scripts/setup-agent-links.sh"          # 링크가 이미 맞으면 ok 만 출력
+bash "90. Settings/Scripts/setup-agent-links.sh" --check  # 바꾸지 않고 보고만, 문제가 있으면 exit 1
 ```
 
-- ZIP 다운로드·Windows checkout·Obsidian Sync 복사본에서는 링크가 풀려 있을 수 있다. 스크립트가 다시 만들고 훅 실행권한도 켠다. Windows 는 `setup-agent-links.ps1` (개발자 모드 또는 관리자 권한이 없으면 junction 으로 대체).
-- 왜 이런 구조인가: Obsidian Sync 는 `.obsidian` 외 점폴더를 동기화하지 않고, 점폴더를 통째로 동기화하면 `.git` 손상·비밀값 유출·머신 전용 훅 경로 실행·symlink 가 실제 폴더로 복제되는 문제가 생긴다. 공유할 설정만 일반 폴더에 두고, 각 기기에서 링크를 한 번 만든다. rsync 류를 쓸 때는 `.git .claude .codex .agents .smart-env .trash node_modules` 를 제외한다.
+- ZIP 다운로드·Windows checkout·Obsidian Sync 복사본에서는 링크가 풀려 있을 수 있다. 스크립트가 다시 만들고 훅 실행권한도 켠다.
+- 기기 로컬 파일 4개는 없을 때만 `local-files/` 에서 복사한다. 이미 있는 파일은 덮어쓰지 않고, 원본과 다르면 `note` 한 줄만 낸다 (v1.14.0).
+- Windows 는 `powershell -ExecutionPolicy Bypass -File "90. Settings\Scripts\setup-agent-links.ps1"` (확인만 하려면 `-Check`). 상대경로 symlink 를 먼저 시도하고 (개발자 모드 또는 관리자 권한 필요) 안 되면 junction 으로 대체한다. junction 은 절대경로를 담으므로 볼트 폴더를 옮기면 다시 실행한다. ZIP 을 풀면 링크가 텍스트 파일이 되므로 Windows 에서는 이 스크립트가 필수다. 훅은 bash (Git Bash 또는 WSL) 가 있어야 돈다.
+- 왜 이런 구조인가: Obsidian Sync 는 `.obsidian` 외 점폴더를 동기화하지 않고, 점폴더를 통째로 동기화하면 `.git` 손상·비밀값 유출·머신 전용 훅 경로 실행·symlink 가 실제 폴더로 복제되는 문제가 생긴다. 공유할 설정만 일반 폴더에 두고, 각 기기에서 링크를 한 번 만든다. rsync 류를 쓸 때는 `.git .claude .codex .agents .gemini .smart-env .trash node_modules` 를 제외한다.
 - 여러 기기에서 Obsidian Sync 를 쓴다면 Sync 설정의 **"기타 파일 유형(other file types)"** 을 켜야 훅 `.sh` 가 넘어온다.
 
 ### Step 3 — Obsidian 볼트로 열기
@@ -97,17 +102,21 @@ Obsidian → `Open folder as vault` → `~/DEV/my-llm-wiki/` 선택.
 
 ### Step 4 — Placeholder 일괄 치환
 
-다음 placeholder 가 여러 파일에 흩어져 있다 (`.codex/` · `.agents/` 추가로 약 22 개 파일). 아래 sed glob 이 `*.md`/`*.json`/`*.yml`/`*.sh` 를 모두 훑으므로 정확한 파일 수는 신경 쓸 필요 없다. 한 번에 치환한다.
+다음 placeholder 가 여러 파일에 흩어져 있다 (v1.14.0 기준 27 개 파일, placeholder 이름을 설명하는 문서 포함). 아래 sed glob 이 `*.md`/`*.json`/`*.yml`/`*.sh` 를 모두 훑으므로 정확한 파일 수는 신경 쓸 필요 없다. 한 번에 치환한다.
 
 | Placeholder | 치환할 값 (예) | 비고 |
 |---|---|---|
 | `{your-name}` | `홍길동` | wikilink 친화 (한국어·핸들·실명 모두 가능). YAML 안에서 `"[[홍길동]]"` 형태로 들어감 |
 | `{Your Name}` | `Jane Doe` 또는 `홍길동` | 표시용 이름 (Core Context §1) |
-| `{PATH_TO_YOUR_LLM_WIKI}` | `/Users/foo/DEV/my-llm-wiki` | 절대경로. `pwd` 결과 그대로 |
-| `{PATH_TO_YOUR_MOTHERSHIP_VAULT}` | `/Users/foo/Vaults/Main-PKM` | Mode B 전용. Mode A 면 무시 |
+| `{PATH_TO_YOUR_LLM_WIKI}` | `$HOME/DEV/my-llm-wiki` 의 실제 값 | 절대경로. `pwd` 결과 그대로 |
+| `{your-llm-wiki}` | `my-llm-wiki` | 이 볼트의 폴더명 (= Obsidian 볼트 이름). 스키마의 볼트 표와 예시 wiki 페이지에 쓰인다 |
+| `{YYYY-MM-DD}` | `2026-12-04` | 오늘 날짜. `index.md`, `log.md`, `Core Context.md` 세 파일에서만 치환한다. 커맨드·템플릿·스키마에 있는 같은 토큰은 형식 표기라 그대로 둔다 |
+| `{PATH_TO_YOUR_MOTHERSHIP_VAULT}` | `$HOME/Vaults/Main-PKM` 의 실제 값 | Mode B 전용. Mode A 면 무시 |
 | `{PATH_TO_YOUR_MOTHERSHIP}` | (위와 동일) | 일부 파일에서 다른 키 이름 사용 |
 | `{your-mothership-vault-name}` | `Main-PKM` | Mode B. 모선 폴더명만 (경로 X). `obsidian://open?vault=` URL 에 들어감 |
-| `{YYYY-MM-DD}` | `2026-04-30` | Core Context 의 `date created`, `date modified`, `snapshot_date` |
+| `{PATH_TO_YOUR_ESSAYS}` | 본인 에세이 폴더 경로 | 선택. `/refresh-context` 만 쓴다. 안 쓰면 그대로 둔다 |
+
+> 아래 명령은 macOS 용이다 (`sed -i ''`). Linux 에서는 `sed -i ''` 를 `sed -i` 로 바꾼다. `find … -exec … {} +` 형태라 `90. Settings/` 처럼 공백이 든 경로에서도 안전하다.
 
 #### 일괄 치환 명령어 (Mode A — 단독 운영)
 
@@ -115,14 +124,19 @@ Obsidian → `Open folder as vault` → `~/DEV/my-llm-wiki/` 선택.
 cd ~/DEV/my-llm-wiki
 
 LC_ALL=C find . -type f \( -name "*.md" -o -name "*.yml" -o -name "*.json" -o -name "*.sh" \) \
-  -not -path "./.git/*" \
+  -not -path "./.git/*" -not -name "README*.md" -not -name "CHANGELOG.md" -not -name "Setup Guide.md" -not -name "onboard.md" \
   -exec sed -i '' \
   -e 's|{your-name}|홍길동|g' \
   -e 's|{Your Name}|홍길동|g' \
   -e "s|{PATH_TO_YOUR_LLM_WIKI}|$PWD|g" \
-  -e "s|{YYYY-MM-DD}|$(date +%Y-%m-%d)|g" \
+  -e "s|{your-llm-wiki}|$(basename "$PWD")|g" \
   {} +
+
+# 날짜는 세 파일에서만 바꾼다
+LC_ALL=C sed -i '' -e "s|{YYYY-MM-DD}|$(date +%Y-%m-%d)|g" index.md log.md "Core Context.md"
 ```
+
+`log.md` 의 날짜를 꼭 함께 바꾼다. `## [{YYYY-MM-DD}] create | …` 제목이 남아 있으면 `recent-log.py` (`/status` 가 쓴다) 가 log 를 malformed 로 보고한다.
 
 #### 일괄 치환 명령어 (Mode B — 모선 연계)
 
@@ -130,10 +144,10 @@ LC_ALL=C find . -type f \( -name "*.md" -o -name "*.yml" -o -name "*.json" -o -n
 
 ```bash
 LC_ALL=C find . -type f \( -name "*.md" -o -name "*.yml" -o -name "*.json" -o -name "*.sh" \) \
-  -not -path "./.git/*" \
+  -not -path "./.git/*" -not -name "README*.md" -not -name "CHANGELOG.md" -not -name "Setup Guide.md" -not -name "onboard.md" \
   -exec sed -i '' \
-  -e 's|{PATH_TO_YOUR_MOTHERSHIP_VAULT}|/Users/foo/Vaults/Main-PKM|g' \
-  -e 's|{PATH_TO_YOUR_MOTHERSHIP}|/Users/foo/Vaults/Main-PKM|g' \
+  -e "s|{PATH_TO_YOUR_MOTHERSHIP_VAULT}|$HOME/Vaults/Main-PKM|g" \
+  -e "s|{PATH_TO_YOUR_MOTHERSHIP}|$HOME/Vaults/Main-PKM|g" \
   -e 's|{your-mothership-vault-name}|Main-PKM|g' \
   {} +
 ```
@@ -143,12 +157,14 @@ LC_ALL=C find . -type f \( -name "*.md" -o -name "*.yml" -o -name "*.json" -o -n
 치환 후 남은 placeholder 가 있는지 확인.
 
 ```bash
-grep -rn "{your-name}\|{Your Name}\|{PATH_TO\|{your-mothership\|{YYYY-MM-DD}" \
+grep -rn "{your-name}\|{Your Name}\|{PATH_TO\|{your-mothership\|{your-llm-wiki}" \
   --include="*.md" --include="*.json" --include="*.yml" --include="*.sh" \
   -l | grep -v ".git"
+
+grep -n "{YYYY-MM-DD}" index.md log.md "Core Context.md"
 ```
 
-출력이 비어 있으면 통과. Mode A 라면 `{PATH_TO_YOUR_MOTHERSHIP*}` `{your-mothership-vault-name}` 만 남아 있어도 무해 (해당 섹션을 안 쓰므로).
+두 번째 출력은 비어 있어야 한다. 첫 번째 출력에는 placeholder 이름을 설명하는 문서만 남는다: `README.md`, `README.ko.md`, `CHANGELOG.md`, 이 가이드, `onboard.md`, 그리고 `{PATH_TO_YOUR_ESSAYS}` 를 쓰는 `refresh-context` 문서 2개. 그 밖의 파일이 나오면 치환 누락이다. Mode A 라면 `{PATH_TO_YOUR_MOTHERSHIP*}` `{your-mothership-vault-name}` 이 든 파일도 남지만 무해하다 (해당 섹션을 안 쓰므로). `{PATH_TO_YOUR_ESSAYS}` 는 `/refresh-context` 를 쓰기 전까지 남아 있어도 된다.
 
 ### Step 5 — Core Context 채우기
 
@@ -187,7 +203,7 @@ grep -rn "{your-name}\|{Your Name}\|{PATH_TO\|{your-mothership\|{YYYY-MM-DD}" \
 로컬 검색 엔진. BM25 + 의미 검색 + HyDE 모두 지원. Claude Code 의 MCP 도구로 wiki 검색 가능.
 
 ```bash
-brew install qmd-search/qmd/qmd
+npm install -g @tobilu/qmd   # Node.js 의 npm 필요 — https://github.com/tobi/qmd
 
 mkdir -p ~/.config/qmd
 cp "90. Settings/qmd-config-template.yml" ~/.config/qmd/index.yml
@@ -195,18 +211,18 @@ cp "90. Settings/qmd-config-template.yml" ~/.config/qmd/index.yml
 # index.yml 안의 {PATH_TO_YOUR_LLM_WIKI} 가 Step 4 에서 이미 치환됐는지 확인
 grep "{PATH_TO" ~/.config/qmd/index.yml  # 출력 없어야 정상
 
-# 임베딩 모델 (한국어 지원)
+# (선택) 임베딩 모델 (한국어 지원)
 echo 'export QMD_EMBED_MODEL="hf:Qwen/Qwen3-Embedding-0.6B-GGUF/Qwen3-Embedding-0.6B-Q8_0.gguf"' >> ~/.zshrc
 source ~/.zshrc
 
 qmd update && qmd embed
 ```
 
-설치 후 Claude Code 안에서 `mcp__qmd__query` 도구로 검색 가능. PostToolUse 훅 (`qmd-reindex.sh`) 이 wiki 편집 시 자동으로 인덱스 업데이트.
+설치 후 Claude Code 안에서 `mcp__qmd__query` 도구로 검색 가능. PostToolUse 훅의 조정자 (`post-write.sh`) 가 wiki 편집 뒤 `qmd-reindex.sh` 를 불러 인덱스 갱신을 한 번 큐에 넣는다. 훅은 임베딩 모델을 강제하지 않고 환경에 있는 `QMD_EMBED_MODEL` 을 그대로 따른다. qmd 가 없으면 재색인 단계만 조용히 건너뛴다.
 
 ### Step 7 — Obsidian Web Clipper (선택)
 
-`90. Settings/Sharing/clipper-*.json` 의 18 개 사이트별 템플릿 (Article / YouTube / Substack / X / arXiv / Hacker News / Naver Blog 등) 을 Obsidian Web Clipper 에서 import.
+`90. Settings/Sharing/clipper-*.json` 의 18 개 사이트별 템플릿 (Article / YouTube / Substack / X / arXiv / Hacker News / Stibee 등) 을 Obsidian Web Clipper 에서 import.
 
 브라우저에서 Web Clipper 확장 설치 → Settings → Templates → Import → JSON 파일 선택.
 
@@ -245,6 +261,24 @@ claude
 
 건강도 체크 — orphan, broken link, contradiction, stale 페이지 점검.
 
+### Step 8-1 — Codex 첫 실행
+
+Codex 는 `CLAUDE.md` 대신 `AGENTS.md` 를, 슬래시 커맨드 대신 `.agents/skills/` 의 스킬 11개를 읽는다 (Codex CLI 0.172 에서 확인). 자세한 안내는 볼트의 `.codex/README.md`.
+
+```bash
+cd ~/DEV/my-llm-wiki
+codex
+```
+
+1. **프로젝트 신뢰** — 대화형 Codex 는 폴더를 처음 열 때 신뢰 여부를 묻는다. 비대화형은 `codex exec --trust` 를 한 번 실행하면 저장된다. `.git` 이 없는 ZIP 폴더도 신뢰가 저장되므로 `git init` 은 필요 없다.
+2. **왜 신뢰가 필요한가** — `AGENTS.md` 는 Codex 기본 한도 32 KiB 보다 길다. `.codex/config.toml` (`project_doc_max_bytes = 131072`) 과 `.codex/hooks.json` 은 신뢰한 뒤에만 적용된다. 신뢰 전에는 `AGENTS.md` 의 앞 32 KiB 만 읽힌다. `AGENTS.md` 맨 위의 자가 점검이 이 경우를 다룬다 (마지막 절이 안 보이면 파일을 디스크에서 끝까지 읽는다).
+3. **훅 신뢰** — Codex 안에서 `/hooks` 를 열어 PostToolUse 훅을 검토하고 신뢰한다. `.codex/hooks.json` 이 바뀌면 다시 한다.
+4. **작업 부르기** — `$status`, `$ingest <URL>`, `$query <질문>`, `$lint` 처럼 `$이름` 으로 부르거나 자연어로 말한다. Codex 에는 사용자 정의 `/이름` 커맨드가 없고, `/status` 는 Codex 내장 세션 상태다. 처음이라면 `$onboard` 부터.
+
+### Step 8-2 — 다른 하네스
+
+Antigravity, Gemini CLI, Cursor, Windsurf, OpenCode, GitHub Copilot 은 루트 `AGENTS.md` 와 `.agents/skills/` 를 읽는다 (Gemini CLI 는 `.gemini/settings.json` 이 `AGENTS.md` 를 읽게 한다). 하네스별 표는 `README.ko.md` 의 "에이전트와 함께 쓰기" 절에 있다. 이 하네스들에는 훅이 배선돼 있지 않으니 쓰기 뒤에 `qmd update` 를 손으로 돌리거나 `reindex` 작업을 부른다.
+
 ---
 
 ## 4. 개인화 체크리스트
@@ -252,14 +286,15 @@ claude
 ### 필수 항목
 
 - [ ] 폴더 이름 본인 볼트명으로 변경 (`my-llm-wiki` 등)
-- [ ] `git init` 으로 git 이력 fresh start
-- [ ] Placeholder 7 종 치환 (`{your-name}`, `{Your Name}`, `{PATH_TO_YOUR_LLM_WIKI}`, `{YYYY-MM-DD}` 4 종 + Mode B 면 모선 3 종)
+- [ ] (git 을 쓴다면) `git init` 으로 git 이력 fresh start
+- [ ] Placeholder 치환 (`{your-name}`, `{Your Name}`, `{PATH_TO_YOUR_LLM_WIKI}`, `{your-llm-wiki}` 4 종 + 세 파일의 `{YYYY-MM-DD}` + Mode B 면 모선 3 종)
 - [ ] `grep -rn "{your-name}\|{PATH_TO" ...` 로 치환 누락 검증
 - [ ] `Core Context.md` §1 정체성 작성
 - [ ] `Core Context.md` §2 재활용 축 5~9 개 정의
 - [ ] `Core Context.md` frontmatter `status: active` + `snapshot_date` 오늘 날짜
 - [ ] `index.md` 의 카운트 (현재 예시 wiki 약 16 개) 가 본인 볼트 실제 카운트로 업데이트되도록 첫 `/lint` 실행
-- [ ] 에이전트 설정 링크 확인 (`bash "90. Settings/Scripts/setup-agent-links.sh" --check` — 실행권한까지 확인)
+- [ ] 에이전트 설정 링크와 기기 로컬 파일 확인 (`bash "90. Settings/Scripts/setup-agent-links.sh" --check` — 실행권한까지 확인)
+- [ ] (Codex 를 쓴다면) 프로젝트 신뢰 + `/hooks` 에서 훅 신뢰
 
 ### 권장 항목
 
@@ -328,11 +363,18 @@ Obsidian 은 **폴더명을 볼트명으로 사용**. 별도 설정 파일 없�
 
 ```bash
 ls -la .claude/              # hooks 가 symlink(l) 로 보여야 함
-bash "90. Settings/Scripts/setup-agent-links.sh"   # 링크 복구 + chmod +x
-cat .claude/settings.json  # PostToolUse 블록 확인
+bash "90. Settings/Scripts/setup-agent-links.sh"   # 링크 복구 + 기기 로컬 파일 복사 + chmod +x
+cat .claude/settings.json  # PostToolUse 블록이 post-write.sh 를 가리키는지 확인
 ```
 
-훅이 실패해도 ingest 자체는 진행됨. `validate-raw-source.sh` 는 Raw Source 의 `## Original Content` 섹션 누락을 막는 verbatim 검증이라 깨졌으면 디버깅 권장.
+v1.14.0 부터 훅 배선은 조정자 하나다. `.claude/settings.json` (Claude Code) 과 `.codex/hooks.json` (Codex) 이 `post-write.sh` 를 부르고, 조정자가 ① 건드린 Raw Source 검증 (`validate-raw-source.sh`) ② Inbox 밖의 `.md` 가 바뀌었으면 qmd 재색인 큐 (`qmd-reindex.sh`, 한 번) 순으로 돈다.
+
+- **옛 배선이 남아 있을 때**: v1.13 이하에서 올라온 볼트의 `.claude/settings.json` 은 스크립트가 덮어쓰지 않는다 (`--check` 가 `note … differs` 로 알려 준다). 새 배선으로 바꾸려면 `90. Settings/94. Agent Settings/local-files/claude-settings.json` 을 `.claude/settings.json` 위에 복사한다. `.codex/hooks.json` 도 같다.
+- **Codex**: 프로젝트를 신뢰했는지, `/hooks` 에서 훅을 신뢰했는지 확인한다. 둘 중 하나라도 빠지면 훅은 돌지 않는다.
+- **조용히 끝나는 경우**: JSON 파서가 하나도 없거나 (`jq` → 실제로 도는 `python3`/`python` → `perl` JSON::PP 순으로 찾는다), 파일 수정이 아닌 payload 이거나, qmd 가 설치돼 있지 않으면 훅은 오류 없이 끝난다.
+- **Windows**: 훅은 bash 스크립트라 `PATH` 에 bash (Git Bash 또는 WSL) 가 있어야 한다. Git Bash 에서는 조정자가 `C:\…` 경로를 `cygpath` 로 바꾸고 함께 설치된 `perl` 로 payload 를 읽으므로 `jq` 가 없어도 된다 (Windows 11 의 Claude Code 에서 확인). Codex 의 Windows 네이티브 실행은 확인하지 못했다.
+
+훅이 없어도 ingest 자체는 진행된다. Raw Source 에 `## Original Content` 섹션이 없거나 그 본문이 너무 짧으면 (비어 있지 않은 줄 20줄 미만이면서 2000자 미만. `status: stub` 은 길이 검사만 면제) 조정자가 exit 2 로 막는다. 훅을 못 쓰는 환경에서는 이 섹션을 직접 확인하고 쓰기 뒤에 `qmd update` 를 손으로 돌린다.
 
 ---
 

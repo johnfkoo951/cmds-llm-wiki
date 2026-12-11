@@ -1,7 +1,7 @@
 ---
 description: Re-snapshot Core Context.md from (optional) mothership system files + key personal essays. Run when mothership files change, when new essays signal philosophy shift, or when snapshot is older than 30 days.
 allowed-tools: Read, Edit, Glob, Grep, Bash, mcp__qmd__query
-# Antigravity equivalents: view_file, write_to_file, replace_file_content, list_dir, grep_search, run_command
+# Other harnesses: translate tool names with AGENTS.md § Runtime Tool Compatibility Rules.
 ---
 
 # /refresh-context — Core Context Re-Snapshot
@@ -13,14 +13,14 @@ allowed-tools: Read, Edit, Glob, Grep, Bash, mcp__qmd__query
 - `/lint` 또는 `/status` 가 "Core Context > 30 days old" 또는 "mothership drift" flag 했을 때
 - (mothership 운영 시) 메인 볼트 시스템 파일 major version 변경
 - 사용자가 새 에세이·manifesto 를 발행했을 때 — §4 철학 갱신 필요
-- 7 재활용 축(§2) 이 바뀌었을 때 (예: 새 역할 추가, 기존 축 제거)
+- 재활용 축(§2) 이 바뀌었을 때 (예: 새 역할 추가, 기존 축 제거)
 - 연속성 선언(§1) 이 업데이트 필요할 때
 
 ## Process
 
 ### Step 1: Load Current Core Context
 
-Read [[Core Context]] frontmatter `snapshot_date` 및 현재 §1 (정체성), §2 (7 재활용 축), §3 (프레임워크), §4 (철학), §5 (mothership 참조).
+Read [[Core Context]] frontmatter `snapshot_date` 및 현재 §1 (정체성), §2 (재활용 축), §3 (프레임워크), §4 (철학), §5 (mothership 참조).
 
 ### Step 2: (옵션) Re-Read Mothership System Files
 

@@ -39,9 +39,9 @@ status: active
 *Dataview query로 자동 갱신:*
 
 ```dataview
-TABLE date modified as "Modified", confidence as "Confidence"
+TABLE row["date modified"] as "Modified", confidence as "Confidence"
 FROM "20. Wiki"
-WHERE contains(tags, this.topic)
-SORT date modified DESC
+WHERE any(this.topic, (t) => contains(tags, t))
+SORT row["date modified"] DESC
 LIMIT 10
 ```

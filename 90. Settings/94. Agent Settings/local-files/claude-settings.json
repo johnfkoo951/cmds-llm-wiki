@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR/.claude/hooks/post-write.sh\"",
+            "timeout": 15,
+            "statusMessage": "Validating Wiki writes and queuing qmd reindex"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -11,6 +11,8 @@ Use this skill when the user asks `/query` or requests a substantial synthesis f
 
 Read `.codex/commands/query.md` and follow it as the runtime entrypoint. Always read [[Core Context]] first for substantial queries.
 
+Other harnesses that discover this skill (Antigravity, Gemini CLI, Cursor, and others) follow the same adapter and translate its tool names with the Runtime Tool Compatibility Rules in `AGENTS.md`.
+
 ## Non-Negotiables
 
 - Search compiled Wiki pages before raw sources.

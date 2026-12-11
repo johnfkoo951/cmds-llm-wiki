@@ -31,5 +31,5 @@ Inbox is excluded until ingest.
 
 ## Related
 
-- Auto hook: `.codex/hooks/qmd-reindex.sh`
+- Auto hook: `.codex/hooks/post-write.sh` → `.codex/hooks/qmd-reindex.sh` (trusted project, hook reviewed in `/hooks`, validation first, debounced)
 - Config template: `90. Settings/qmd-config-template.yml`
