@@ -10,7 +10,7 @@
 
 **제작**: Yohan Koo (CMDSPACE) · [cmdspace.work](https://cmdspace.work) · [@YohanKoo](https://x.com/YohanKoo). CMDSPACE 에서 운영 중인 satellite 볼트를 템플릿화
 
-**현재 버전**: v1.14.0 (2026-12-05) · [변경 이력](CHANGELOG.md) · [Release ZIP](https://github.com/johnfkoo951/cmds-llm-wiki/releases/latest)
+**현재 버전**: v1.14.0 (2026-12-11) · [변경 이력](CHANGELOG.md) · [Release ZIP](https://github.com/johnfkoo951/cmds-llm-wiki/releases/latest)
 
 ---
 

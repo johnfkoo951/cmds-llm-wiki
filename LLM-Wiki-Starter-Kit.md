@@ -2,7 +2,7 @@
 
 > Andrej Karpathy의 LLM Wiki 패턴을 Obsidian + Claude Code로 구현하는 스타터 킷.
 >
-> `cmds-llm-wiki` v1.14.0 (2026-12-05) 기준. 이 노트는 CLAUDE.md 템플릿 하나로 새 볼트를 시작하는 간이 경로다. 킷 전체(작업 11개, 훅, Codex·Antigravity·Gemini CLI 등 다른 하네스 설정)를 쓰려면 `README.md` 와 `90. Settings/Sharing/Setup Guide.md` 를 따른다.
+> `cmds-llm-wiki` v1.14.0 (2026-12-11) 기준. 이 노트는 CLAUDE.md 템플릿 하나로 새 볼트를 시작하는 간이 경로다. 킷 전체(작업 11개, 훅, Codex·Antigravity·Gemini CLI 등 다른 하네스 설정)를 쓰려면 `README.md` 와 `90. Settings/Sharing/Setup Guide.md` 를 따른다.
 
 ---
 

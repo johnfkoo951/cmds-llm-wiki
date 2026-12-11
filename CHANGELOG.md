@@ -4,17 +4,7 @@
 
 ---
 
-## Unreleased (제안) — 재활용 축 일반화 + 페이지 본문 구조 + 형식 검사
-
-- **재활용 축을 사용자 정의로**: Core Context §2 는 "본인 맞게 추가/삭제" 라고 하는데, `CLAUDE.md`·`AGENTS.md`·명령 문서 12곳이 원 저자의 7축(PhD / 학술 / 강의 / 컨설팅 / CMDS / 에세이 / 제품)을 그대로 적고 있었다. 목적 질문, `collectionPurpose`·`reusableFor` 설명, `/query`·`/verify`·`/audit`·`/capture-tabs`·`/refresh-context` 가 모두 "[[Core Context]] §2 의 축" 을 가리키게 바꿨다.
-- **역할 → 쓰임새 2단 (선택)**: 역할이 여럿인 사용자를 위해 Core Context §2 와 `/onboard` Q5 에 2단 배치를 선택지로 추가. 이때 `collectionPurpose` 는 `역할 / 쓰임새 — 메모`.
-- **페이지 본문 구조** (`CLAUDE.md`·`AGENTS.md` Layer 2 규칙, `Template_Wiki Page`, `/ingest` Step 3): 고정 이름은 `Key Insight` → `## Overview` 와 `## Related` → `## Sources` → `## Open Questions` 뿐이다. 가운데는 `## Details` 하나 대신 내용을 말해 주는 이름(작동 원리 · 트레이드오프 · 연혁 …)으로 둔다. 동봉 예시 13개 중 7개가 이미 이렇게 쓰고 있어 규칙을 관행에 맞췄다. 출처는 본문에 풀어 쓰지 않고 각주(`[^key]` → `## Sources` 아래 정의)로 단다. 빈 `## Sources`·`## Open Questions` 는 두지 않는다.
-- **신규 `90. Settings/Scripts/check-wiki-pages.py`** (읽기 전용): `type: wiki-page` 의 필수 섹션·순서, 각주 짝(정의 없는 표시, 쓰이지 않는 정의, `## Sources` 밖 정의)을 오류로, Key Insight 누락·`## Details` 단독·빈 Sources 를 경고로 보고한다. 코드 블록과 인라인 코드는 무시. `/lint` Step 9b (Claude·Codex·공유 스킬) 에 연결.
-- **예시 수정**: `2026-12-01 LLM SOTA …` 에 빠져 있던 `## Related` 추가 (검사기가 찾은 유일한 오류).
-- **Multi-Agent 규약**: 초안·스크래치 폴더도 worker 마다 분리. 공유 초안 폴더를 쓰면 반영 스크립트가 다른 worker 의 페이지를 덮어쓴다 (실제 볼트에서 54쪽 병렬 개편 중 겪은 일).
-- 업그레이드: 새 스크립트 1개와 문서 수정뿐. 링크 구조 변경 없음.
-
-## v1.14.0 — 2026-12-05 (Codex 훅 실동작 + 다른 하네스 진입점 + 영어 README)
+## v1.14.0 — 2026-12-11 (Codex 훅 실동작 + 다른 하네스 진입점 + 영어 README + 재활용 축 일반화)
 
 - **Codex 훅이 실제로 동작한다**: 옛 Codex 훅은 `tool_input.file_path` 만 읽었다. Codex 의 `apply_patch` 는 경로를 `tool_input.command` 의 패치 본문에 담으므로 Raw Source 검증과 재색인이 둘 다 조용히 건너뛰어졌다. `.codex/hooks.json` 도 `{PATH_TO_YOUR_LLM_WIKI}` 절대경로를 사용자가 치환해야 했다. 이제 matcher 는 `apply_patch|Edit|Write` 이고, 명령은 현재 폴더에서 `.obsidian` 이 있는 볼트 루트까지 올라가 훅을 찾는다. 절대경로·placeholder·git 이 필요 없다.
 - **훅 조정자 `post-write.sh` 신규** (Claude Code 와 Codex 두 표면에 같은 내용, 훅 스크립트는 2개 → 3개): 한 번 불려 ① 건드린 Raw Source 를 검증하고 (`validate-raw-source.sh`, 실패하면 exit 2) ② Inbox 밖의 `.md` 가 바뀌었으면 qmd 재색인을 한 번만 큐에 넣는다 (`qmd-reindex.sh`). Claude payload (`tool_input.file_path`) 와 Codex 패치 (`*** Add File:` / `*** Update File:` / `*** Delete File:` / `*** Move to:`) 를 모두 읽는다. JSON 은 `jq`, 없으면 실제로 도는 `python3`/`python`, 그것도 없으면 `perl` (JSON::PP) 로 읽고, 셋 다 없으면 조용히 끝난다. Windows 의 Git Bash 에서는 `C:\…` 경로를 `cygpath` 로 바꿔 볼트 경로와 맞춘다 (Windows 11 의 Claude Code 2.1.323 에서 훅이 틀린 Raw Source 를 차단하는 것을 확인). 볼트 경로의 한글 정규화 형태(NFC/NFD)가 달라도 재색인이 빠지지 않는다. `/usr/bin/jq` 고정, PATH 덮어쓰기, 임베딩 모델 강제를 없앴다 (환경의 `QMD_EMBED_MODEL` 을 따른다). qmd 가 없으면 재색인만 건너뛴다. `.claude/settings.json` 은 볼트 경로에 공백이 있어도 되게 명령에 따옴표를 씌웠다. Raw Source stub 기준도 두 표면에서 하나로 맞췄다 (`## Original Content` 제목은 stub 에도 필수, `status: stub` 은 본문 길이 검사만 면제).
@@ -30,6 +20,17 @@
 - **영어 README**: `README.md` 를 영어로 새로 쓰고 한국어판은 `README.ko.md` 로 두었다 (맨 위에서 서로 링크, 같은 구조). 두 파일에 "Use it with your agent / 에이전트와 함께 쓰기" 절 (하네스별 표: 자동으로 읽히는 것, 작업 부르는 법, 처음 한 번 할 일 + Windows 절차) 을 신설했다. `Setup Guide.md` 에는 Codex 첫 실행 절 (Step 8-1), 다른 하네스 절 (Step 8-2), 조정자 기준의 훅 FAQ 를 넣었다. `LLM-Wiki-Starter-Kit.md` 의 구조 미리보기도 현재 폴더와 맞췄다.
 - **업그레이드 (v1.13.x → v1.14.0)**: 새 파일을 받은 뒤 `bash "90. Settings/Scripts/setup-agent-links.sh"` (Windows 는 `.ps1`) 를 한 번 다시 실행한다. 스크립트는 이미 있는 `.claude/settings.json`·`.codex/hooks.json` 을 덮어쓰지 않는다. 이 파일을 직접 고쳤거나 (Codex 사용자는 placeholder 경로를 치환했을 것이다) Obsidian Sync 로 받은 기기라면, `--check` 의 `note … differs` 를 보고 `local-files/` 의 원본을 그 위에 복사해 새 배선으로 바꾼다. Codex 는 `/hooks` 를 열어 새 훅을 다시 신뢰한다. 링크 구조는 바뀌지 않았다.
 - **여전히 운영 볼트 전용**: `/autoresearch`, harness parity 검사 스크립트 (`check-harness-parity.sh`. 킷은 수동 체크리스트), 공통 스키마 묶음 (`90. Settings/Schema/`) 은 이번에도 넣지 않았다.
+
+### 기여 — 재활용 축 일반화 · 페이지 본문 구조 · 형식 검사 (sergiobuilds, PR #19)
+
+킷을 실제로 써 본 외부 기여자의 개선이다. 1번 커밋을 작성자 그대로 반영했다.
+
+- **재활용 축을 사용자 정의로**: Core Context §2 는 "본인 맞게 추가/삭제" 라고 하는데, `CLAUDE.md`·`AGENTS.md`·명령 문서 12곳이 원 저자의 7축(PhD / 학술 / 강의 / 컨설팅 / CMDS / 에세이 / 제품)을 그대로 적고 있었다. 목적 질문, `collectionPurpose`·`reusableFor` 설명, `/query`·`/verify`·`/audit`·`/capture-tabs`·`/refresh-context` 가 모두 "[[Core Context]] §2 의 축" 을 가리키게 바꿨다.
+- **역할 → 쓰임새 2단 (선택)**: 역할이 여럿인 사용자를 위해 Core Context §2 와 `/onboard` Q5 에 2단 배치를 선택지로 추가. 이때 `collectionPurpose` 는 `역할 / 쓰임새 — 메모`.
+- **페이지 본문 구조** (`CLAUDE.md`·`AGENTS.md` Layer 2 규칙, `Template_Wiki Page`, `/ingest` Step 3): 고정 이름은 `Key Insight` → `## Overview` 와 `## Related` → `## Sources` → `## Open Questions` 뿐이다. 가운데는 `## Details` 하나 대신 내용을 말해 주는 이름(작동 원리 · 트레이드오프 · 연혁 …)으로 둔다. 동봉 예시 13개 중 7개가 이미 이렇게 쓰고 있어 규칙을 관행에 맞췄다. 출처는 본문에 풀어 쓰지 않고 각주(`[^key]` → `## Sources` 아래 정의)로 단다. 빈 `## Sources`·`## Open Questions` 는 두지 않는다.
+- **신규 `90. Settings/Scripts/check-wiki-pages.py`** (읽기 전용): `type: wiki-page` 의 필수 섹션·순서, 각주 짝(정의 없는 표시, 쓰이지 않는 정의, `## Sources` 밖 정의)을 오류로, Key Insight 누락·`## Details` 단독·빈 Sources 를 경고로 보고한다. 코드 블록과 인라인 코드는 무시. `/lint` Step 9b (Claude·Codex·공유 스킬) 에 연결.
+- **예시 수정**: `2026-12-01 LLM SOTA …` 에 빠져 있던 `## Related` 추가 (검사기가 찾은 유일한 오류). 같은 페이지를 킷 스키마에 맞췄다: 영어 description, provenance(`model`·`effort`, 원 작성 모델은 기록이 없어 `unrecorded`), v4/v5 키, Bias Check. 킷에 없는 페이지를 가리키던 `source`·`related` 링크는 출처 이름 문자열로 바꿨다.
+- **Multi-Agent 규약**: 초안·스크래치 폴더도 worker 마다 분리. 공유 초안 폴더를 쓰면 반영 스크립트가 다른 worker 의 페이지를 덮어쓴다 (실제 볼트에서 54쪽 병렬 개편 중 겪은 일).
 
 ## v1.13.0 — 2026-10-21 (Explored 학습 보드 + MOC 지도 검토)
 

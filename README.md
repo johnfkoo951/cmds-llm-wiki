@@ -10,7 +10,7 @@
 
 **Author**: Yohan Koo (CMDSPACE) · [cmdspace.work](https://cmdspace.work) · [@YohanKoo](https://x.com/YohanKoo). A template made from the satellite vault that CMDSPACE runs.
 
-**Current version**: v1.14.0 (2026-12-05) · [Changelog](CHANGELOG.md) · [Release ZIP](https://github.com/johnfkoo951/cmds-llm-wiki/releases/latest)
+**Current version**: v1.14.0 (2026-12-11) · [Changelog](CHANGELOG.md) · [Release ZIP](https://github.com/johnfkoo951/cmds-llm-wiki/releases/latest)
 
 The schema files (`CLAUDE.md`, `AGENTS.md`), the operation documents and the setup guide are written mostly in Korean. Agents follow them as they are.
 

@@ -7,7 +7,7 @@ description: "Schema and harness document for the CMDS LLM Wiki vault. Defines t
 author:
   - "[[{your-name}]]"
 date created: 2026-04-10T21:30
-date modified: 2026-12-05
+date modified: 2026-12-11
 tags:
   - system
   - schema
