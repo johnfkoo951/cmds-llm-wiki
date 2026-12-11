@@ -10,7 +10,7 @@
 
 **제작**: Yohan Koo (CMDSPACE) · [cmdspace.work](https://cmdspace.work) · [@YohanKoo](https://x.com/YohanKoo). CMDSPACE 에서 운영 중인 satellite 볼트를 템플릿화
 
-**현재 버전**: v1.14.0 (2026-12-11) · [변경 이력](CHANGELOG.md) · [Release ZIP](https://github.com/johnfkoo951/cmds-llm-wiki/releases/latest)
+**현재 버전**: v1.15.0 (2026-12-12) · [변경 이력](CHANGELOG.md) · [Release ZIP](https://github.com/johnfkoo951/cmds-llm-wiki/releases/latest)
 
 ---
 
@@ -29,6 +29,7 @@
 - **부속**
   - 18 Obsidian Web Clipper JSON 템플릿 (Article / YouTube / Substack / X / arXiv / Stibee 등)
   - 67개 Obsidian hotkey 바인딩 (`.obsidian/hotkeys.json`) — heading shortcuts, wikilink/callout 삽입, 사이드바 토글 등
+  - 읽기 화면 CSS 스니펫 (`.obsidian/snippets/artifact-reading.css`, v1.15.0, 기본 꺼짐) — 문서형 타이포그래피, 콜아웃·표 카드, 접힌 `[!summary]-` 콜아웃을 "요약 읽기" 버튼으로, 표 안 한국어를 어절 단위로 줄바꿈
 - **Explored 학습 보드** (v1.13.0) — `20. Wiki/24. Maps/Explored 학습 보드.base`. `explored` 메타데이터로 읽은 카드와 안 읽은 카드를 주제 영역(MOC)·유형별로 모아 보고, 체크박스로 바로 읽음 표시. Obsidian 1.9+ Bases
 - **선택적 mothership 볼트 연계** — 별도 PKM 볼트가 있다면 satellite 로 운영 가능
 
@@ -80,6 +81,18 @@ bash "90. Settings/Scripts/setup-agent-links.sh" --check  # 바꾸지 않고 보
 ### 2. Obsidian 볼트로 열기
 
 Obsidian → Open folder as vault → `my-llm-wiki/` 선택.
+
+### 2-1. 읽기 화면과 플러그인 (선택)
+
+킷은 커뮤니티 플러그인을 싣지 않고 화면 설정도 바꾸지 않는다. 아래 두 가지는 원할 때만 켠다.
+
+- **읽기 화면 스니펫**: Settings → Appearance → CSS snippets → `artifact-reading` 켜기. 테마 색·글꼴·글자 크기가 바뀌고, 끄면 모두 원래대로 돌아간다. IBM Plex Sans KR / Plex Mono 가 기기에 설치돼 있으면 쓰고, 없으면 시스템 글꼴로 대체한다. 글꼴을 인터넷에서 받아 오지 않는다.
+- **추천 플러그인**: Settings → Community plugins → Browse 에서 설치한다.
+
+| 플러그인 | 하는 일 |
+|---|---|
+| Fold Properties By Default | 노트를 열 때마다 속성(프론트매터)이 접힌 한 줄로 시작 |
+| Better Mermaid | Mermaid 도식을 클릭하면 확대·이동 창이 열리고 PNG 로 저장 (1.0.8 은 Obsidian 1.13 이상) |
 
 ### 3. placeholder 채우기
 
@@ -224,7 +237,8 @@ cmds-llm-wiki/
 ├── .gemini/
 │   └── settings.json            # 기기 로컬 실제 파일 (Gemini CLI 가 AGENTS.md 를 읽게 한다)
 ├── .obsidian/
-│   └── hotkeys.json             # 67개 Obsidian hotkey 바인딩 (선택 — 마음에 안 들면 삭제)
+│   ├── hotkeys.json             # 67개 Obsidian hotkey 바인딩 (선택 — 마음에 안 들면 삭제)
+│   └── snippets/artifact-reading.css  # 읽기 화면 스니펫 (기본 꺼짐)
 ├── 00. Inbox/                   # Web Clipper 수신 (01~05 서브폴더)
 ├── 10. Raw Sources/             # 불변 원본 (11~16 서브폴더)
 │   └── 11. Articles/            # Karpathy 예시 2개 포함

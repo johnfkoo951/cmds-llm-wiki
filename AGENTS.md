@@ -7,13 +7,13 @@ description: "Schema and harness document for the CMDS LLM Wiki vault. Defines t
 author:
   - "[[{your-name}]]"
 date created: 2026-04-10T21:30
-date modified: 2026-12-11
+date modified: 2026-12-12
 tags:
   - system
   - schema
   - llm-wiki
 status: active
-version: "1.14.0"
+version: "1.15.0"
 ---
 
 # AGENTS.md — LLM Wiki Schema
@@ -415,7 +415,7 @@ Obsidian Sync 는 `.obsidian` 을 뺀 점폴더를 동기화하지 않는다. �
 
 ```
 CMDS_LLM_Wiki/
-├── .obsidian/              # Obsidian 설정
+├── .obsidian/              # Obsidian 설정 — hotkeys.json + snippets/artifact-reading.css (기본 꺼짐). 커뮤니티 플러그인은 동봉하지 않는다
 ├── .claude/                # Claude Code
 │   ├── commands/           # → symlink: 90. Settings/94. Agent Settings/claude/commands (11)
 │   ├── hooks/              # → symlink: 90. Settings/94. Agent Settings/claude/hooks (3)

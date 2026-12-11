@@ -2,7 +2,7 @@
 
 > Andrej Karpathy의 LLM Wiki 패턴을 Obsidian + Claude Code로 구현하는 스타터 킷.
 >
-> `cmds-llm-wiki` v1.14.0 (2026-12-11) 기준. 이 노트는 CLAUDE.md 템플릿 하나로 새 볼트를 시작하는 간이 경로다. 킷 전체(작업 11개, 훅, Codex·Antigravity·Gemini CLI 등 다른 하네스 설정)를 쓰려면 `README.md` 와 `90. Settings/Sharing/Setup Guide.md` 를 따른다.
+> `cmds-llm-wiki` v1.15.0 (2026-12-12) 기준. 이 노트는 CLAUDE.md 템플릿 하나로 새 볼트를 시작하는 간이 경로다. 킷 전체(작업 11개, 훅, Codex·Antigravity·Gemini CLI 등 다른 하네스 설정)를 쓰려면 `README.md` 와 `90. Settings/Sharing/Setup Guide.md` 를 따른다.
 
 ---
 
@@ -80,7 +80,7 @@ LLM이 자동으로:
 
 ## 구조 미리보기
 
-킷 전체(v1.14.0)의 폴더 구조입니다. `CLAUDE-Template.md` 하나로 초기화한 볼트에는 `05. AI Research/`, `16. AI Research/`, `26. Personas/` 가 없습니다:
+킷 전체(v1.15.0)의 폴더 구조입니다. `CLAUDE-Template.md` 하나로 초기화한 볼트에는 `05. AI Research/`, `16. AI Research/`, `26. Personas/` 가 없습니다:
 
 ```
 My-LLM-Wiki/
@@ -147,6 +147,9 @@ My-LLM-Wiki/
 | **Claude Code** (또는 Codex 등 다른 에이전트) | wiki 관리 LLM | 필수 |
 | **Obsidian Web Clipper** | 웹 기사 → markdown 변환 | 권장 |
 | **Dataview** (plugin) | frontmatter 기반 동적 테이블 | 선택 |
+| **Fold Properties By Default** (plugin) | 노트를 열 때 속성을 접힌 상태로 | 선택 |
+| **Better Mermaid** (plugin) | Mermaid 도식 클릭 → 확대·이동·PNG 저장 | 선택 |
+| **`artifact-reading`** (킷 동봉 CSS 스니펫, 기본 꺼짐) | 문서형 읽기 화면, 표 안 한국어 어절 줄바꿈, `[!summary]-` 요약 버튼 | 선택 |
 | **Git** | wiki 버전 관리 | 권장 |
 
 ---
