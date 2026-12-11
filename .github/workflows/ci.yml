@@ -14,7 +14,7 @@ jobs:
   pack-test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Version surfaces agree
         run: python3 -I .github/scripts/check-release-docs.py
