@@ -10,7 +10,7 @@
 
 **Author**: Yohan Koo (CMDSPACE) · [cmdspace.work](https://cmdspace.work) · [@YohanKoo](https://x.com/YohanKoo). A template made from the satellite vault that CMDSPACE runs.
 
-**Current version**: v1.14.0 (2026-12-11) · [Changelog](CHANGELOG.md) · [Release ZIP](https://github.com/johnfkoo951/cmds-llm-wiki/releases/latest)
+**Current version**: v1.15.0 (2026-12-12) · [Changelog](CHANGELOG.md) · [Release ZIP](https://github.com/johnfkoo951/cmds-llm-wiki/releases/latest)
 
 The schema files (`CLAUDE.md`, `AGENTS.md`), the operation documents and the setup guide are written mostly in Korean. Agents follow them as they are.
 
@@ -31,6 +31,7 @@ The schema files (`CLAUDE.md`, `AGENTS.md`), the operation documents and the set
 - **Extras**
   - 18 Obsidian Web Clipper JSON templates (Article, YouTube, Substack, X, arXiv, Stibee and more)
   - 67 Obsidian hotkey bindings (`.obsidian/hotkeys.json`) — heading shortcuts, wikilink and callout insertion, sidebar toggles
+  - Reading view CSS snippet (`.obsidian/snippets/artifact-reading.css`, v1.15.0, off by default) — document-style typography, callout and table cards, a "요약 읽기" button for a folded `[!summary]-` callout, Korean table cells that wrap by word
 - **Explored learning board** (v1.13.0) — `20. Wiki/24. Maps/Explored 학습 보드.base`. It groups read and unread cards by topic area (MOC) and by type using the `explored` property, and a checkbox marks a card as read. Needs Obsidian 1.9+ Bases
 - **Optional mothership vault** — if you already keep a separate PKM vault, this kit can run as its satellite
 
@@ -82,6 +83,18 @@ bash "90. Settings/Scripts/setup-agent-links.sh" --check  # change nothing, only
 ### 2. Open it as an Obsidian vault
 
 Obsidian → Open folder as vault → choose `my-llm-wiki/`.
+
+### 2-1. Reading view and plugins (optional)
+
+The kit ships no community plugins and changes no appearance setting. Both items below are opt-in.
+
+- **Reading view snippet**: Settings → Appearance → CSS snippets → turn on `artifact-reading`. It changes the theme colors, the font and the font size; turn it off and everything returns. It uses IBM Plex Sans KR / Plex Mono when they are installed on your machine and falls back to system fonts otherwise. It does not download fonts.
+- **Recommended plugins**: install from Settings → Community plugins → Browse.
+
+| Plugin | What it does |
+|---|---|
+| Fold Properties By Default | Every note opens with its properties folded to one line |
+| Better Mermaid | Click a Mermaid diagram to open it in a zoom and pan window, save as PNG (1.0.8 needs Obsidian 1.13+) |
 
 ### 3. Fill in the placeholders
 
@@ -226,7 +239,8 @@ cmds-llm-wiki/
 ├── .gemini/
 │   └── settings.json            # Machine-local real file (lets Gemini CLI read AGENTS.md)
 ├── .obsidian/
-│   └── hotkeys.json             # 67 Obsidian hotkey bindings (optional — delete it if you do not like them)
+│   ├── hotkeys.json             # 67 Obsidian hotkey bindings (optional — delete it if you do not like them)
+│   └── snippets/artifact-reading.css  # Reading view snippet (off by default)
 ├── 00. Inbox/                   # Web Clipper landing zone (subfolders 01~05)
 ├── 10. Raw Sources/             # Immutable originals (subfolders 11~16)
 │   └── 11. Articles/            # Includes 2 Karpathy examples

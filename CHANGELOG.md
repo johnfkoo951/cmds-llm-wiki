@@ -4,6 +4,22 @@
 
 ---
 
+## v1.15.0 — 2026-12-12 (읽기 화면 스니펫 + 추천 플러그인 안내)
+
+- **신규 `.obsidian/snippets/artifact-reading.css`** (기본 꺼짐): 본문을 문서형 읽기 화면으로 그리는 CSS 스니펫. 42em 폭·행간 1.75 타이포그래피, 틸 액센트 라이트/다크 팔레트, h2 구분선, 콜아웃·표 카드, 태그 pill, H1 바로 아래의 접힌 `[!summary]-` 콜아웃을 "요약 읽기" 버튼으로, `cssclasses: compact-source` 노트의 좁은 단락 간격, Mermaid 가운데 정렬과 가로 스크롤. 표 안 인라인 코드가 열 너비를 독차지해 설명 열이 글자 단위로 흘러내리던 문제를 풀고(`overflow-wrap: anywhere`), 한국어 셀은 어절 단위로만 줄바꿈한다(`word-break: keep-all`). Settings → Appearance → CSS snippets 에서 켜고, 끄면 모두 원래대로 돌아간다.
+- **킷 기본값은 그대로**: 스니펫을 켜는 `appearance.json` 은 싣지 않았다. 켜면 테마 색·글꼴·글자 크기가 바뀌므로 사용자가 고른다. 원본의 Google Fonts `@import` 는 뺐다. 킷은 기본 상태에서 외부로 요청을 보내지 않으며, IBM Plex Sans KR / Plex Mono 는 기기에 설치돼 있을 때만 쓰고 없으면 시스템 글꼴로 대체한다.
+- **추천 플러그인 안내** (`README.md`·`README.ko.md` 2-1절, `Setup Guide.md` Step 3-1, `LLM-Wiki-Starter-Kit.md` 추천 도구 표): Fold Properties By Default (노트를 열 때 속성을 접힌 상태로), Better Mermaid (도식 클릭 → 확대·이동 창, PNG 저장). 킷에 넣지 않고 커뮤니티 스토어 설치를 안내한다. 스토어에서 받아야 상류의 수정이 계속 들어온다.
+- `CLAUDE.md`·`AGENTS.md` 는 버전과 Folder Structure 의 `.obsidian/` 설명 한 줄만 바뀌었다. 스키마 규칙 변경은 없다.
+- **업그레이드 (v1.14.x → v1.15.0)**: `.obsidian/snippets/artifact-reading.css` 한 파일을 볼트에 복사하면 된다. 원하면 위 절차로 켠다.
+
+### 기여 — Obsidian 읽기 화면 (JKKook, PR #14)
+
+킷으로 개인 지식베이스를 운영하는 외부 기여자가 실제로 다듬어 쓰던 렌더링 개선이다. 스니펫 커밋 2개를 작성자 그대로 반영하고, 그 위에 기본값과 외부 요청만 고쳤다.
+
+- 읽기 화면 스니펫과 표 렌더링 수정: 반영.
+- 플러그인 2개 동봉(로컬 id 로 고친 Fold Properties·Better Mermaid): 반영하지 않았다. 이 PR 이 고친 문제(속성 접힘 타이밍, 확대 창의 원래 크기·가운데 정렬)를 상류가 그 뒤 고쳤다 (Fold Properties By Default 1.0.13, Better Mermaid 1.0.8). 로컬 id 로 고정하면 이후 수정을 받지 못하므로 스토어 설치 안내로 대신했다 (기여자가 PR 에서 제안한 B안).
+- Visual-First 본문 규약(산문 대신 표·도식·요약 콜아웃 우선, ANSI 순서도 기호, flowchart 규모 상한): 아직 반영하지 않았다. 스키마 규칙이므로 `/ingest`·`/query` 커맨드와 템플릿까지 함께 바꿔야 하고, 원 저자의 운영 볼트에서 먼저 써 본 뒤 다음 릴리스에서 다룬다. 스니펫의 "요약 읽기" 버튼 스타일은 그 규약 없이도 `[!summary]-` 콜아웃에 적용된다.
+
 ## v1.14.0 — 2026-12-11 (Codex 훅 실동작 + 다른 하네스 진입점 + 영어 README + 재활용 축 일반화)
 
 - **Codex 훅이 실제로 동작한다**: 옛 Codex 훅은 `tool_input.file_path` 만 읽었다. Codex 의 `apply_patch` 는 경로를 `tool_input.command` 의 패치 본문에 담으므로 Raw Source 검증과 재색인이 둘 다 조용히 건너뛰어졌다. `.codex/hooks.json` 도 `{PATH_TO_YOUR_LLM_WIKI}` 절대경로를 사용자가 치환해야 했다. 이제 matcher 는 `apply_patch|Edit|Write` 이고, 명령은 현재 폴더에서 `.obsidian` 이 있는 볼트 루트까지 올라가 훅을 찾는다. 절대경로·placeholder·git 이 필요 없다.

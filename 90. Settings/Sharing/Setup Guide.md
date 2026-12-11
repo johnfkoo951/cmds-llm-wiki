@@ -100,6 +100,16 @@ Obsidian → `Open folder as vault` → `~/DEV/my-llm-wiki/` 선택.
 
 볼트 이름은 Obsidian 사이드바 상단에 폴더명으로 표시됨. 변경하려면 폴더 자체를 rename.
 
+### Step 3-1 — 읽기 화면과 플러그인 (선택, v1.15.0+)
+
+킷은 커뮤니티 플러그인을 싣지 않고 화면 설정도 바꾸지 않는다 (`.obsidian/` 에는 `hotkeys.json` 과 꺼진 스니펫 하나뿐).
+
+- **읽기 화면 스니펫** `artifact-reading`: Settings → Appearance → CSS snippets 에서 켠다. 문서형 타이포그래피(42em 폭, 행간 1.75), 콜아웃·표 카드, 표 안 한국어 어절 단위 줄바꿈, H1 바로 아래의 접힌 `[!summary]- 요약 읽기` 콜아웃을 버튼 모양으로 그린다. 테마 색·글꼴·글자 크기가 바뀌므로 원래 테마를 쓰려면 끈다. 글꼴은 기기에 설치된 IBM Plex Sans KR / Plex Mono 를 쓰고, 없으면 시스템 글꼴로 대체한다 (인터넷에서 받아 오지 않는다). 프론트매터에 `cssclasses: compact-source` 를 넣은 노트는 단락 간격을 좁혀 보여 준다.
+- **추천 플러그인** (Settings → Community plugins → Browse):
+	- `Fold Properties By Default` — 노트를 열 때마다 속성이 접힌 상태로 시작
+	- `Better Mermaid` — Mermaid 도식 클릭 → 확대·이동 창, PNG 저장 (1.0.8 은 Obsidian 1.13 이상). 스니펫을 켜 두면 이 창의 오른쪽 아래 모서리를 끌어 크기를 바꿀 수 있다.
+- 두 플러그인을 킷에 넣지 않은 이유: 커뮤니티 스토어에서 받아야 상류의 버그·보안 수정이 계속 들어온다.
+
 ### Step 4 — Placeholder 일괄 치환
 
 다음 placeholder 가 여러 파일에 흩어져 있다 (v1.14.0 기준 27 개 파일, placeholder 이름을 설명하는 문서 포함). 아래 sed glob 이 `*.md`/`*.json`/`*.yml`/`*.sh` 를 모두 훑으므로 정확한 파일 수는 신경 쓸 필요 없다. 한 번에 치환한다.
