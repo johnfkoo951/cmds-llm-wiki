@@ -292,6 +292,7 @@ cmds-llm-wiki/
 
 ## 라이선스 & 기여
 
+- MIT 라이선스로 배포합니다. 전문은 [LICENSE](LICENSE) 참조.
 - 본 레포는 **템플릿** 입니다. 자유롭게 fork·복제하여 본인 볼트로 사용하세요.
 - 개선 PR 환영. 단 `Core Context.md`, `index.md`, `log.md` 같은 템플릿 파일은 placeholder 유지.
 
