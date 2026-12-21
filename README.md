@@ -294,6 +294,7 @@ To start from an empty vault, delete `10. Raw Sources/11. Articles/*.md` and `20
 
 ## License and contributing
 
+- Released under the MIT License. See [LICENSE](LICENSE).
 - This repo is a **template**. Fork or copy it freely and use it as your own vault.
 - Pull requests with improvements are welcome. Keep the placeholders in template files such as `Core Context.md`, `index.md` and `log.md`.
 
